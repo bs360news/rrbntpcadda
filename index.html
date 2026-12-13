@@ -3,22 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RRB NTPC Adda - Model Papers & Practice Quiz (rrbntpcadda.in)</title>
-  <meta name="description" content="RRB NTPC CBT-1 & CBT-2 model papers, practice sets, and interactive MCQ quiz with timer and explanations." />
+  <title>RRB NTPC ADDA — Syllabus, Model Papers &amp; Tests</title>
   <style>
     :root {
-      --primary: #0f3d75;
-      --primary-dark: #09264a;
-      --accent: #f59e0b;
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --text: #16202a;
-      --muted: #5b6b7c;
-      --border: #dde5ef;
-      --success: #15803d;
-      --success-bg: #dcfce7;
-      --danger: #b91c1c;
-      --danger-bg: #fee2e2;
+      --ink: #17202a;
+      --sub: #52606d;
+      --paper: #f6f4ef;
+      --surface: #ffffff;
+      --navy: #14284b;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --line: #e2ddd2;
     }
 
     * {
@@ -29,25 +24,24 @@
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
     }
 
-    /* Sticky Top Nav */
     header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: var(--primary-dark);
-      color: #fff;
-      border-bottom: 3px solid var(--accent);
+      z-index: 50;
+      background: rgba(246, 244, 239, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
     }
 
-    .nav-wrap {
-      max-width: 1160px;
+    .nav-inner {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -55,16 +49,20 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      color: #fff;
+    .logo {
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: var(--navy);
       text-decoration: none;
     }
 
-    .brand span {
-      color: var(--accent);
+    .logo em {
+      font-style: normal;
+      background: var(--amber);
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin-left: 4px;
     }
 
     nav {
@@ -73,617 +71,164 @@
       flex-wrap: wrap;
     }
 
-    nav button {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 7px 12px;
-      border-radius: 6px;
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 6px 13px;
+      border-radius: 999px;
       font-size: 0.9rem;
-      cursor: pointer;
+      font-weight: 600;
     }
 
-    nav button:hover,
-    nav button.active {
-      background: var(--accent);
-      color: #111827;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    nav a.active,
+    nav a:hover {
+      background: var(--navy);
       color: #fff;
-      padding: 28px 16px;
+      border-color: var(--navy);
     }
 
-    .hero-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
+    .wrap {
+      max-width: 1120px;
+      margin: 24px auto 48px;
+      padding: 0 18px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
     }
 
     .hero h1 {
-      font-size: 1.75rem;
-      margin-bottom: 6px;
+      color: var(--navy);
+      font-size: 1.6rem;
+      margin-bottom: 8px;
     }
 
     .hero p {
-      color: #dbeafe;
-      max-width: 680px;
-      font-size: 0.98rem;
+      color: var(--sub);
+      max-width: 720px;
     }
 
-    .badge-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-
-    .badge {
-      background: rgba(255, 255, 255, 0.14);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-    }
-
-    /* Main Container: Laptop 2-Col, Mobile 1-Col */
-    .container {
-      max-width: 1160px;
-      margin: 22px auto 44px;
-      padding: 0 16px;
+    .grid-3 {
       display: grid;
-      grid-template-columns: 1.75fr 1fr;
-      gap: 22px;
-      align-items: start;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
       padding: 20px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-    }
-
-    .quiz-header {
       display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
+      gap: 14px;
     }
 
-    .quiz-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-
-    .timer-box {
-      background: #fef3c7;
+    .tag {
+      display: inline-block;
+      background: var(--amber-soft);
       color: #92400e;
-      border: 1px solid #fcd34d;
-      padding: 6px 12px;
-      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .box h2 {
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .box p {
+      font-size: 0.92rem;
+      color: var(--sub);
+    }
+
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 9px;
       font-weight: 700;
       font-size: 0.92rem;
     }
 
-    .q-meta {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-      font-weight: 600;
+    .btn:hover {
+      background: var(--amber);
+      color: #111827;
     }
 
-    .question-text {
-      font-size: 1.08rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-      color: var(--text);
-    }
-
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .option-btn {
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: 8px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 0.98rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: #f0f6ff;
-    }
-
-    .option-btn.correct {
-      background: var(--success-bg);
-      border-color: var(--success);
-      color: var(--success);
-      font-weight: 700;
-    }
-
-    .option-btn.wrong {
-      background: var(--danger-bg);
-      border-color: var(--danger);
-      color: var(--danger);
-      font-weight: 700;
-    }
-
-    .explanation {
-      display: none;
-      background: #f8fafc;
-      border-left: 4px solid var(--primary);
-      padding: 12px 14px;
-      border-radius: 6px;
-      margin-bottom: 16px;
-      font-size: 0.95rem;
-      color: #1e293b;
-    }
-
-    .actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      padding: 10px 16px;
-      border-radius: 8px;
-      border: none;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #1e293b;
-    }
-
-    .result-box {
-      display: none;
-      text-align: center;
-      padding: 16px 8px;
-    }
-
-    .result-score {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin: 10px 0;
-    }
-
-    /* Sidebar */
-    .sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .section-heading {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .paper-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .paper-item {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .paper-item strong {
-      display: block;
-      font-size: 0.95rem;
-    }
-
-    .paper-item small {
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    .mini-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    footer {
-      background: var(--primary-dark);
-      color: #cbd5e1;
-      text-align: center;
-      padding: 18px 14px;
-      font-size: 0.88rem;
-    }
-
-    /* Mobile Responsiveness */
     @media (max-width: 860px) {
-      .container {
+      .grid-3 {
         grid-template-columns: 1fr;
-        gap: 16px;
-        margin: 16px auto 32px;
       }
 
-      .hero h1 {
-        font-size: 1.42rem;
-      }
-
-      .card {
-        padding: 15px;
-      }
-
-      .option-btn {
-        padding: 12px;
-        font-size: 0.95rem;
+      .hero,
+      .box {
+        padding: 16px;
       }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="nav-wrap">
-      <a class="brand" href="#top">RRB NTPC <span>ADDA</span></a>
-      <nav aria-label="Primary">
-        <button class="active" onclick="loadSet('all', this)">All Sets</button>
-        <button onclick="loadSet('ga', this)">General Awareness</button>
-        <button onclick="loadSet('math', this)">Mathematics</button>
-        <button onclick="loadSet('reasoning', this)">Reasoning</button>
+    <div class="nav-inner">
+      <a class="logo" href="index.html">RRB NTPC <em>ADDA</em></a>
+      <nav>
+        <a class="active" href="index.html">Home</a>
+        <a href="syllabus.html">Syllabus</a>
+        <a href="model-paper.html">Model Paper</a>
+        <a href="tests.html">Tests</a>
       </nav>
     </div>
   </header>
 
-  <section class="hero" id="top">
-    <div class="hero-inner">
-      <div>
-        <h1>RRB NTPC Question &amp; Answer Model Papers</h1>
-        <p>CBT-1 &amp; CBT-2 practice sets, interactive MCQ quiz with live timer, and instant answer explanations for railway aspirants.</p>
-        <div class="badge-row">
-          <span class="badge">CBT-1 &amp; CBT-2</span>
-          <span class="badge">Live Quiz Timer</span>
-          <span class="badge">Laptop &amp; Mobile Ready</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <main class="container">
-    <!-- Left / Main Quiz Area -->
-    <section class="card" aria-label="Interactive Quiz">
-      <div class="quiz-header">
-        <div class="quiz-title" id="setTitle">Model Paper Set 01 — Mixed Practice</div>
-        <div class="timer-box" id="timer">Time: 05:00</div>
-      </div>
-
-      <div id="quizBody">
-        <div class="q-meta" id="qMeta">Question 1 of 3 • General Awareness</div>
-        <div class="question-text" id="questionText">Loading question...</div>
-        <div class="options" id="optionsBox"></div>
-        <div class="explanation" id="explanationBox"></div>
-        <div class="actions">
-          <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">Previous</button>
-          <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next Question</button>
-        </div>
-      </div>
-
-      <div class="result-box" id="resultBox">
-        <h2>Quiz Completed!</h2>
-        <div class="result-score" id="scoreText">0 / 3</div>
-        <p id="feedbackText" style="margin-bottom: 16px; color: var(--muted);"></p>
-        <button class="btn btn-primary" onclick="restartQuiz()">Restart Practice Set</button>
-      </div>
+  <main class="wrap">
+    <section class="hero">
+      <h1>RRB NTPC Preparation Hub</h1>
+      <p>Syllabus, Question &amp; Answer Model Paper, mariyu Mock Tests — prathi okkati separate page lo clean ga laptop &amp; mobile kosam ready chesam.</p>
     </section>
 
-    <!-- Right / Sidebar Model Papers -->
-    <aside class="sidebar">
-      <div class="card">
-        <h2 class="section-heading">Model Papers &amp; Sets</h2>
-        <div class="paper-list">
-          <div class="paper-item">
-            <div>
-              <strong>RRB NTPC CBT-1 Model Paper #1</strong>
-              <small>General Awareness • 30 Qs • Practice</small>
-            </div>
-            <button class="mini-btn" onclick="loadSet('ga')">Start</button>
-          </div>
-          <div class="paper-item">
-            <div>
-              <strong>RRB NTPC Maths Practice Set #1</strong>
-              <small>Arithmetic &amp; Algebra • Practice</small>
-            </div>
-            <button class="mini-btn" onclick="loadSet('math')">Start</button>
-          </div>
-          <div class="paper-item">
-            <div>
-              <strong>RRB NTPC Reasoning Set #1</strong>
-              <small>Analogy, Series &amp; Logic • Practice</small>
-            </div>
-            <button class="mini-btn" onclick="loadSet('reasoning')">Start</button>
-          </div>
+    <section class="grid-3">
+      <article class="box">
+        <div>
+          <span class="tag">Page 01</span>
+          <h2>Syllabus Page</h2>
+          <p>CBT-1 &amp; CBT-2 exam pattern, subjects (General Awareness, Maths, Reasoning), mariyu topic-wise syllabus.</p>
         </div>
-      </div>
+        <a class="btn" href="syllabus.html">Open Syllabus →</a>
+      </article>
 
-      <div class="card">
-        <h2 class="section-heading">Exam Quick Tips</h2>
-        <ul style="padding-left: 18px; color: var(--muted); font-size: 0.92rem; display: flex; flex-direction: column; gap: 8px;">
-          <li>Accuracy penchukondi — negative marking gurtupettukondi.</li>
-          <li>Time management kosam each question ki limit set chesukondi.</li>
-          <li>Daily okka model paper full ga practice cheyyandi.</li>
-        </ul>
-      </div>
-    </aside>
+      <article class="box">
+        <div>
+          <span class="tag">Page 02</span>
+          <h2>Model Paper Page</h2>
+          <p>Complete model paper with questions, options, direct answer key, mariyu detailed explanation.</p>
+        </div>
+        <a class="btn" href="model-paper.html">Open Model Paper →</a>
+      </article>
+
+      <article class="box">
+        <div>
+          <span class="tag">Page 03</span>
+          <h2>Tests Page</h2>
+          <p>Timer, question jump pills, score summary, mariyu instant check tho interactive practice test.</p>
+        </div>
+        <a class="btn" href="tests.html">Start Test →</a>
+      </article>
+    </section>
   </main>
-
-  <footer>
-    © <span id="year"></span> RRB NTPC ADDA (rrbntpcadda.in) • Practice &amp; Model Papers Portal
-  </footer>
-
-  <script>
-    const questionBank = {
-      all: [
-        {
-          subject: "General Awareness",
-          q: "Indian Railways headquarters (Railway Board) ekkada undi?",
-          options: ["Mumbai", "New Delhi", "Kolkata", "Chennai"],
-          answer: 1,
-          exp: "Railway Board headquarters New Delhi lo undi. Indian Railways zones 18 varaku unnai."
-        },
-        {
-          subject: "Mathematics",
-          q: "Oka train 180 km distance ni 3 hours lo travel chesthe, dani average speed entha?",
-          options: ["45 km/h", "50 km/h", "60 km/h", "75 km/h"],
-          answer: 2,
-          exp: "Speed = Distance / Time = 180 / 3 = 60 km/h."
-        },
-        {
-          subject: "Reasoning",
-          q: "Series complete cheyyandi: 2, 6, 12, 20, 30, ?",
-          options: ["40", "42", "44", "46"],
-          answer: 1,
-          exp: "Differences +4, +6, +8, +10, +12 ga perugutunnayi. 30 + 12 = 42."
-        }
-      ],
-      ga: [
-        {
-          subject: "General Awareness",
-          q: "Indian Railways headquarters (Railway Board) ekkada undi?",
-          options: ["Mumbai", "New Delhi", "Kolkata", "Chennai"],
-          answer: 1,
-          exp: "Railway Board headquarters New Delhi lo undi."
-        },
-        {
-          subject: "General Awareness",
-          q: "First passenger train in India (1853) ye rendu stations madhya nadichindi?",
-          options: ["Mumbai to Thane", "Howrah to Hooghly", "Madras to Arcot", "Delhi to Agra"],
-          answer: 0,
-          exp: "April 16, 1853 na Bori Bunder (Mumbai) nunchi Thane varaku first passenger train nadichindi."
-        }
-      ],
-      math: [
-        {
-          subject: "Mathematics",
-          q: "Oka train 180 km distance ni 3 hours lo travel chesthe, dani average speed entha?",
-          options: ["45 km/h", "50 km/h", "60 km/h", "75 km/h"],
-          answer: 2,
-          exp: "Speed = 180 km / 3 hr = 60 km/h."
-        },
-        {
-          subject: "Mathematics",
-          q: "25% of 240 entha?",
-          options: ["48", "56", "60", "64"],
-          answer: 2,
-          exp: "25% ante 1/4. 240 / 4 = 60."
-        }
-      ],
-      reasoning: [
-        {
-          subject: "Reasoning",
-          q: "Series complete cheyyandi: 2, 6, 12, 20, 30, ?",
-          options: ["40", "42", "44", "46"],
-          answer: 1,
-          exp: "30 + 12 = 42 (pattern: +4, +6, +8, +10, +12)."
-        },
-        {
-          subject: "Reasoning",
-          q: "TRAIN ni USZJO ga code chesthe, same logic prakaram ENGINE ni ela code chestaru?",
-          options: ["FOHJOF", "DMFHMD", "FOHJMJ", "FMIJOF"],
-          answer: 0,
-          exp: "Prathi letter ki +1 letter add chesthe E->F, N->O, G->H, I->J, N->O, E->F => FOHJOF."
-        }
-      ]
-    };
-
-    const titles = {
-      all: "Model Paper Set 01 — Mixed Practice",
-      ga: "General Awareness Practice Set",
-      math: "Mathematics Practice Set",
-      reasoning: "General Intelligence & Reasoning Set"
-    };
-
-    let currentSetKey = "all";
-    let questions = questionBank.all;
-    let currentIndex = 0;
-    let userAnswers = [];
-    let timeLeft = 300;
-    let timerId = null;
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    function startTimer() {
-      clearInterval(timerId);
-      updateTimerDisplay();
-      timerId = setInterval(() => {
-        timeLeft--;
-        updateTimerDisplay();
-        if (timeLeft <= 0) {
-          clearInterval(timerId);
-          showResult();
-        }
-      }, 1000);
-    }
-
-    function updateTimerDisplay() {
-      const mins = String(Math.floor(timeLeft / 60)).padStart(2, "0");
-      const secs = String(timeLeft % 60).padStart(2, "0");
-      document.getElementById("timer").textContent = `Time: ${mins}:${secs}`;
-    }
-
-    function loadSet(key, btnEl = null) {
-      currentSetKey = key;
-      questions = questionBank[key] || questionBank.all;
-      currentIndex = 0;
-      userAnswers = new Array(questions.length).fill(null);
-      timeLeft = 300;
-
-      document.getElementById("setTitle").textContent = titles[key] || titles.all;
-      document.getElementById("resultBox").style.display = "none";
-      document.getElementById("quizBody").style.display = "block";
-
-      if (btnEl) {
-        document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
-        btnEl.classList.add("active");
-      }
-
-      startTimer();
-      renderQuestion();
-    }
-
-    function renderQuestion() {
-      const item = questions[currentIndex];
-      const selected = userAnswers[currentIndex];
-
-      document.getElementById("qMeta").textContent =
-        `Question ${currentIndex + 1} of ${questions.length} • ${item.subject}`;
-      document.getElementById("questionText").textContent = item.q;
-
-      const optionsBox = document.getElementById("optionsBox");
-      optionsBox.innerHTML = "";
-
-      item.options.forEach((opt, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "option-btn";
-        btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
-
-        if (selected !== null) {
-          btn.disabled = true;
-          if (idx === item.answer) btn.classList.add("correct");
-          if (idx === selected && idx !== item.answer) btn.classList.add("wrong");
-        } else {
-          btn.onclick = () => selectOption(idx);
-        }
-
-        optionsBox.appendChild(btn);
-      });
-
-      const expBox = document.getElementById("explanationBox");
-      if (selected !== null) {
-        expBox.style.display = "block";
-        expBox.innerHTML = `<strong>Explanation:</strong> ${item.exp}`;
-      } else {
-        expBox.style.display = "none";
-        expBox.innerHTML = "";
-      }
-
-      document.getElementById("prevBtn").disabled = currentIndex === 0;
-      document.getElementById("nextBtn").textContent =
-        currentIndex === questions.length - 1 ? "Finish Quiz" : "Next Question";
-    }
-
-    function selectOption(idx) {
-      userAnswers[currentIndex] = idx;
-      renderQuestion();
-    }
-
-    function prevQuestion() {
-      if (currentIndex > 0) {
-        currentIndex--;
-        renderQuestion();
-      }
-    }
-
-    function nextQuestion() {
-      if (currentIndex < questions.length - 1) {
-        currentIndex++;
-        renderQuestion();
-      } else {
-        showResult();
-      }
-    }
-
-    function showResult() {
-      clearInterval(timerId);
-      let score = 0;
-      questions.forEach((q, i) => {
-        if (userAnswers[i] === q.answer) score++;
-      });
-
-      document.getElementById("quizBody").style.display = "none";
-      document.getElementById("resultBox").style.display = "block";
-      document.getElementById("scoreText").textContent = `${score} / ${questions.length}`;
-      document.getElementById("feedbackText").textContent =
-        score === questions.length
-          ? "Excellent! Anni answers correct ga pettaru."
-          : "Baguntundi! Wrong ayina questions explanation chusi malli practice cheyyandi.";
-    }
-
-    function restartQuiz() {
-      loadSet(currentSetKey);
-    }
-
-    startTimer();
-    renderQuestion();
-  </script>
 </body>
 </html>
