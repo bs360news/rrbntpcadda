@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RRB NTPC ADDA — Syllabus, Model Papers &amp; Tests</title>
+  <title>RRB NTPC Model Paper with Answers — RRB NTPC ADDA</title>
+  <meta name="description" content="RRB NTPC CBT-1 & CBT-2 model paper questions with answers and step-by-step explanations." />
   <style>
     :root {
       --ink: #17202a;
@@ -14,19 +15,17 @@
       --amber: #d97706;
       --amber-soft: #fef3c7;
       --line: #e2ddd2;
+      --ok: #166534;
+      --ok-bg: #f0fdf4;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--paper);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     header {
@@ -65,11 +64,7 @@
       margin-left: 4px;
     }
 
-    nav {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
 
     nav a {
       text-decoration: none;
@@ -82,8 +77,7 @@
       font-weight: 600;
     }
 
-    nav a.active,
-    nav a:hover {
+    nav a.active, nav a:hover {
       background: var(--navy);
       color: #fff;
       border-color: var(--navy);
@@ -91,47 +85,22 @@
 
     .wrap {
       max-width: 1120px;
-      margin: 24px auto 48px;
+      margin: 22px auto 48px;
       padding: 0 18px;
     }
 
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 24px;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      color: var(--navy);
-      font-size: 1.6rem;
-      margin-bottom: 8px;
-    }
-
-    .hero p {
-      color: var(--sub);
-      max-width: 720px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .box {
+    .head-box, .q-card, .info-box {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      margin-bottom: 16px;
     }
 
-    .tag {
+    .head-box h1 { color: var(--navy); font-size: 1.5rem; margin-bottom: 6px; }
+    .head-box p { color: var(--sub); font-size: 0.95rem; }
+
+    .q-meta {
       display: inline-block;
       background: var(--amber-soft);
       color: #92400e;
@@ -142,43 +111,48 @@
       margin-bottom: 8px;
     }
 
-    .box h2 {
-      font-size: 1.15rem;
-      color: var(--navy);
-      margin-bottom: 6px;
+    .q-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.93rem;
     }
 
-    .box p {
-      font-size: 0.92rem;
+    .opt-item {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+
+    .ans-box {
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+    }
+
+    .ans-box strong { color: var(--ok); }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto 32px;
+      padding: 0 18px;
       color: var(--sub);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .btn {
-      display: inline-block;
-      text-align: center;
-      text-decoration: none;
-      background: var(--navy);
-      color: #fff;
-      padding: 10px 14px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    .btn:hover {
-      background: var(--amber);
-      color: #111827;
-    }
-
-    @media (max-width: 860px) {
-      .grid-3 {
-        grid-template-columns: 1fr;
-      }
-
-      .hero,
-      .box {
-        padding: 16px;
-      }
+    @media (max-width: 760px) {
+      .opts { grid-template-columns: 1fr; }
+      .head-box, .q-card, .info-box { padding: 15px; }
     }
   </style>
 </head>
@@ -187,48 +161,77 @@
     <div class="nav-inner">
       <a class="logo" href="index.html">RRB NTPC <em>ADDA</em></a>
       <nav>
-        <a class="active" href="index.html">Home</a>
+        <a href="index.html">Home</a>
         <a href="syllabus.html">Syllabus</a>
-        <a href="model-paper.html">Model Paper</a>
+        <a class="active" href="model-paper.html">Model Paper</a>
         <a href="tests.html">Tests</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <h1>RRB NTPC Preparation Hub</h1>
-      <p>Syllabus, Question &amp; Answer Model Paper, mariyu Mock Tests — prathi okkati separate page lo clean ga laptop &amp; mobile kosam ready chesam.</p>
+    <section class="head-box">
+      <h1>RRB NTPC Model Paper Set — 01 (Questions &amp; Answers)</h1>
+      <p>Railway recruitment exam preparation kosam General Awareness, Mathematics, mariyu Reasoning model questions with clear explanations.</p>
     </section>
 
-    <section class="grid-3">
-      <article class="box">
-        <div>
-          <span class="tag">Page 01</span>
-          <h2>Syllabus Page</h2>
-          <p>CBT-1 &amp; CBT-2 exam pattern, subjects (General Awareness, Maths, Reasoning), mariyu topic-wise syllabus.</p>
-        </div>
-        <a class="btn" href="syllabus.html">Open Syllabus →</a>
-      </article>
+    <article class="q-card">
+      <span class="q-meta">Q1 • General Awareness</span>
+      <div class="q-title">Indian Railways headquarters (Railway Board) ekkada sthapinchabadi undi?</div>
+      <div class="opts">
+        <div class="opt-item">A) Mumbai</div>
+        <div class="opt-item">B) New Delhi</div>
+        <div class="opt-item">C) Kolkata</div>
+        <div class="opt-item">D) Secunderabad</div>
+      </div>
+      <div class="ans-box">
+        <strong>Correct Answer: B) New Delhi</strong><br />
+        Explanation: Indian Railways administration mariyu policy decisions kosam Railway Board headquarters New Delhi lo untundi. Exam lo zones count mariyu headquarters questions frequent ga vastayi.
+      </div>
+    </article>
 
-      <article class="box">
-        <div>
-          <span class="tag">Page 02</span>
-          <h2>Model Paper Page</h2>
-          <p>Complete model paper with questions, options, direct answer key, mariyu detailed explanation.</p>
-        </div>
-        <a class="btn" href="model-paper.html">Open Model Paper →</a>
-      </article>
+    <article class="q-card">
+      <span class="q-meta">Q2 • Mathematics</span>
+      <div class="q-title">Oka train 240 km dooranni 4 gantallalo prayaanisthe, dani average speed entha?</div>
+      <div class="opts">
+        <div class="opt-item">A) 45 km/h</div>
+        <div class="opt-item">B) 55 km/h</div>
+        <div class="opt-item">C) 60 km/h</div>
+        <div class="opt-item">D) 65 km/h</div>
+      </div>
+      <div class="ans-box">
+        <strong>Correct Answer: C) 60 km/h</strong><br />
+        Explanation: Speed = Total Distance / Total Time = 240 km / 4 hours = 60 km/h. Time and Distance topics lo formula accuracy chala mukhyam.
+      </div>
+    </article>
 
-      <article class="box">
-        <div>
-          <span class="tag">Page 03</span>
-          <h2>Tests Page</h2>
-          <p>Timer, question jump pills, score summary, mariyu instant check tho interactive practice test.</p>
-        </div>
-        <a class="btn" href="tests.html">Start Test →</a>
-      </article>
+    <article class="q-card">
+      <span class="q-meta">Q3 • General Intelligence &amp; Reasoning</span>
+      <div class="q-title">3, 7, 15, 31, ? — ee number series lo tarvata vache sankhya edi?</div>
+      <div class="opts">
+        <div class="opt-item">A) 47</div>
+        <div class="opt-item">B) 63</div>
+        <div class="opt-item">C) 55</div>
+        <div class="opt-item">D) 71</div>
+      </div>
+      <div class="ans-box">
+        <strong>Correct Answer: B) 63</strong><br />
+        Explanation: Prathi padam (term) ni 2 tho multiply chesi +1 add chestunnaru: (3×2)+1=7, (7×2)+1=15, (15×2)+1=31, alaane (31×2)+1 = 63.
+      </div>
+    </article>
+
+    <section class="info-box">
+      <strong style="color: var(--navy); display: block; margin-bottom: 6px;">Preparation Tip</strong>
+      <p style="font-size: 0.92rem; color: var(--sub);">
+        Model paper questions chadavadam ayyaka direct ga <a href="tests.html" style="color: var(--navy); font-weight: 700;">Tests Page</a> lo timer petti self-evaluation cheyyandi.
+      </p>
     </section>
   </main>
+
+  <footer>
+    <span>© <span id="yr"></span> RRB NTPC ADDA (rrbntpcadda.in)</span>
+    <span>Educational &amp; Exam Practice Resource</span>
+  </footer>
+  <script>document.getElementById("yr").textContent = new Date().getFullYear();</script>
 </body>
 </html>
