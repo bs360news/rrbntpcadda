@@ -170,6 +170,12 @@ p {
   cursor: pointer;
 }
 
+.btn:hover {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #111827;
+}
+
 .btn-soft {
   background: var(--surface);
   color: var(--ink);
