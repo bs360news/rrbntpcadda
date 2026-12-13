@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta property="og:image" content="https://rrbntpcadda.in/rrbntpcaddadp.png" />
+<meta name="twitter:image" content="https://rrbntpcadda.in/rrbntpcaddadp.png" />
+  <title>Contact Us — RRB NTPC ADDA</title>
+  <meta name="description" content="Contact RRB NTPC ADDA (rrbntpcadda.in) for model paper queries, syllabus feedback, and support via email or WhatsApp." />
+  <link rel="canonical" href="https://rrbntpcadda.in/contact/" />
+  <meta property="og:title" content="Contact Us — RRB NTPC ADDA" />
+  <meta property="og:description" content="Get in touch with RRB NTPC ADDA for exam preparation feedback and support." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rrbntpcadda.in/contact/" />
+  <meta property="og:image" content="https://rrbntpcadda.in/rrbntpcaddadp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://rrbntpcadda.in/rrbntpcaddadp.png" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="headerSlot"></div>
+
+  <main class="wrap">
+    <section class="head-box">
+      <span class="badge">Get in Touch</span>
+      <h1>Contact Us</h1>
+      <p>Model papers, corrections, test feedback, leda general queries kosam mammalni direct ga contact cheyyandi.</p>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <h2>Direct Contact Details</h2>
+        <div class="row"><span>Contact Name</span><strong>Suresh</strong></div>
+        <div class="row">
+          <span>Mobile / WhatsApp</span>
+          <strong><a href="https://wa.me/917331137354" target="_blank" rel="noopener noreferrer">+91 7331137354</a></strong>
+        </div>
+        <div class="row">
+          <span>Email</span>
+          <strong><a href="mailto:sureshbhupati35@gmail.com">sureshbhupati35@gmail.com</a></strong>
+        </div>
+        <div class="row"><span>Website</span><strong>rrbntpcadda.in</strong></div>
+      </article>
+
+      <article class="card">
+        <h2>Quick Message Form</h2>
+        <p>Meeru message type chesi Send click chesthe mail client lo ready avtundi — leda direct WhatsApp / Email kuda vadacchu.</p>
+        <form id="contactForm" style="display:grid;gap:10px;">
+          <input type="text" id="senderName" placeholder="Mee Peru" required style="padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:0.95rem;" />
+          <input type="email" id="senderEmail" placeholder="Mee Email" required style="padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:0.95rem;" />
+          <textarea id="senderMsg" rows="3" placeholder="Mee message / feedback rayandi..." required style="padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:0.95rem;resize:vertical;"></textarea>
+          <div class="bar">
+            <button type="submit" class="btn">Send via Email</button>
+            <a class="btn btn-soft" href="https://wa.me/917331137354" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+          </div>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <div id="footerSlot"></div>
+  <script src="/script.js"></script>
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      const email = document.getElementById("senderEmail").value.trim();
+      const msg = document.getElementById("senderMsg").value.trim();
+      const subject = encodeURIComponent("RRB NTPC ADDA Query from " + name);
+      const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + msg);
+      window.location.href = "mailto:sureshbhupati35@gmail.com?subject=" + subject + "&body=" + body;
+    });
+  </script>
+</body>
+</html>
