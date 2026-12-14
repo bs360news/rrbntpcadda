@@ -1,36 +1,104 @@
+
+/* =====================================
+   RRB NTPC ADDA - MODERN JAVASCRIPT
+===================================== */
+
+/* HEADER & FOOTER LOADER */
 async function loadPart(selector, url) {
   const host = document.querySelector(selector);
   if (!host) return;
+
   try {
-    const res = await fetch(url);
-    if (!res.ok) return;
-    host.innerHTML = await res.text();
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Loading failed");
+
+    host.innerHTML = await response.text();
+
     highlightActiveNav();
-    const yr = document.getElementById("copyYear");
-    if (yr) yr.textContent = String(new Date().getFullYear());
-  } catch (_) {}
+
+    const year = document.getElementById("copyYear");
+    if (year) year.textContent = new Date().getFullYear();
+
+  } catch (error) {
+    console.error("Page component loading error:", error);
+  }
 }
 
+/* ACTIVE NAVIGATION */
 function highlightActiveNav() {
   const path = window.location.pathname;
-  document.querySelectorAll(".main-nav a").forEach((a) => {
-    const href = a.getAttribute("href");
+
+  document.querySelectorAll(".main-nav a").forEach(link => {
+    const href = link.getAttribute("href");
     if (!href) return;
-    if (href === "/" && (path === "/" || path === "/index.html")) {
-      a.classList.add("active");
-    } else if (href !== "/" && path.startsWith(href)) {
-      a.classList.add("active");
-    } else {
-      a.classList.remove("active");
-    }
+
+    const active =
+      href === "/"
+        ? path === "/" || path === "/index.html"
+        : path.startsWith(href);
+
+    link.classList.toggle("active", active);
   });
 }
 
+/* MOBILE MENU */
+function initMobileMenu() {
+  const menuBtn = document.querySelector("#menuToggle");
+  const nav = document.querySelector(".main-nav");
+
+  if (!menuBtn || !nav) return;
+
+  menuBtn.addEventListener("click", () => {
+    const opened = nav.classList.toggle("show");
+    menuBtn.setAttribute("aria-expanded", String(opened));
+  });
+
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("show");
+      menuBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+/* DARK / LIGHT MODE */
+function initTheme() {
+  const toggle = document.querySelector("#themeToggle");
+  if (!toggle) return;
+
+  const savedTheme = localStorage.getItem("rrbntpc-theme");
+  if (savedTheme) {
+    document.documentElement.setAttribute("data-theme", savedTheme);
+  }
+
+  function updateButton() {
+    const dark =
+      document.documentElement.getAttribute("data-theme") === "dark";
+
+    toggle.textContent = dark ? "☀ Light" : "🌙 Dark";
+  }
+
+  updateButton();
+
+  toggle.addEventListener("click", () => {
+    const dark =
+      document.documentElement.getAttribute("data-theme") === "dark";
+
+    const theme = dark ? "light" : "dark";
+
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("rrbntpc-theme", theme);
+
+    updateButton();
+  });
+}
+
+/* MOCK TEST */
 function initMockTest() {
   const quizHost = document.getElementById("mockTestApp");
   if (!quizHost) return;
 
-  const qs = [
+  const questions = [
     {
       tag: "General Awareness",
       q: "South Central Railway (SCR) headquarters ekkada undi?",
@@ -43,150 +111,254 @@ function initMockTest() {
       q: "20% of 350 entha?",
       opts: ["50", "60", "70", "80"],
       ans: 2,
-      exp: "20% of 350 ante 70."
+      exp: "350 lo 20% = 70."
     },
     {
       tag: "Reasoning",
       q: "Clock, Watch, Timer — veetilo common concept edi?",
       opts: ["Time measurement", "Temperature", "Distance", "Weight"],
       ans: 0,
-      exp: "Clock, Watch, Timer anni kalam kolavadaniki upayogapadutayi."
+      exp: "Clock, Watch, Timer anni time measure cheyadaniki upayogapadutayi."
     }
   ];
 
-  let idx = 0;
-  let picked = new Array(qs.length).fill(null);
-  let sec = 300;
-  let intv = null;
+  let current = 0;
+  let answers = Array(questions.length).fill(null);
+  let seconds = 300;
+  let timer = null;
+  let submitted = false;
 
-  function formatTime() {
-    const m = String(Math.floor(sec / 60)).padStart(2, "0");
-    const s = String(sec % 60).padStart(2, "0");
-    return `${m}:${s}`;
-  }
+  const formatTime = () => {
+    const min = String(Math.floor(seconds / 60)).padStart(2, "0");
+    const sec = String(seconds % 60).padStart(2, "0");
+    return `${min}:${sec}`;
+  };
 
   function startTimer() {
-    clearInterval(intv);
-    const el = document.getElementById("testTimer");
-    if (el) el.textContent = formatTime();
-    intv = setInterval(() => {
-      sec--;
-      const tEl = document.getElementById("testTimer");
-      if (tEl) tEl.textContent = formatTime();
-      if (sec <= 0) {
-        clearInterval(intv);
-        renderSummary();
+    clearInterval(timer);
+
+    timer = setInterval(() => {
+      if (submitted) return;
+
+      seconds--;
+
+      const display = document.getElementById("testTimer");
+      if (display) {
+        display.textContent = formatTime();
+        display.classList.toggle("timer-warning", seconds <= 60);
+      }
+
+      if (seconds <= 0) {
+        submitTest();
       }
     }, 1000);
   }
 
-  function renderSummary() {
-    clearInterval(intv);
-    let score = 0;
-    qs.forEach((item, i) => {
-      if (picked[i] === item.ans) score++;
-    });
-    quizHost.innerHTML = `
-      <div class="panel" style="text-align:center;">
-        <h2>Test Completed</h2>
-        <p style="font-size:1.8rem;font-weight:900;color:#d97706;margin:10px 0;">${score} / ${qs.length}</p>
-        <p>Prathi question explanation chusi malli practice cheyyandi.</p>
-        <button class="btn" id="restartTestBtn">Restart Test</button>
-      </div>
-    `;
-    document.getElementById("restartTestBtn").onclick = () => {
-      idx = 0;
-      picked = new Array(qs.length).fill(null);
-      sec = 300;
-      startTimer();
-      renderQuestion();
-    };
-  }
-
   function renderQuestion() {
-    const cur = qs[idx];
-    const chosen = picked[idx];
-    const att = picked.filter((x) => x !== null).length;
+    if (submitted) return;
 
-    const pillsHtml = qs
-      .map((_, i) => {
-        const cls = ["pill"];
-        if (picked[i] !== null) cls.push("done");
-        if (i === idx) cls.push("curr");
-        return `<button class="${cls.join(" ")}" data-q="${i}">${i + 1}</button>`;
-      })
-      .join("");
+    const q = questions[current];
+    const selected = answers[current];
+    const attempted = answers.filter(a => a !== null).length;
 
-    const optsHtml = cur.opts
-      .map((op, i) => {
-        const cls = ["opt"];
-        if (chosen !== null) {
-          if (i === cur.ans) cls.push("right");
-          if (i === chosen && i !== cur.ans) cls.push("wrong");
-        }
-        return `<button class="${cls.join(" ")}" data-opt="${i}" ${chosen !== null ? "disabled" : ""}>${String.fromCharCode(65 + i)}. ${op}</button>`;
-      })
-      .join("");
+    const palette = questions.map((_, i) => `
+      <button type="button"
+        class="pill ${answers[i] !== null ? "done" : ""} ${i === current ? "curr" : ""}"
+        data-question="${i}">
+        ${i + 1}
+      </button>
+    `).join("");
+
+    const options = q.opts.map((option, i) => {
+      let state = "";
+
+      if (selected !== null) {
+        if (i === q.ans) state = "right";
+        else if (i === selected) state = "wrong";
+      }
+
+      return `
+        <button type="button"
+          class="opt ${state}"
+          data-option="${i}"
+          ${selected !== null ? "disabled" : ""}>
+          <span>${String.fromCharCode(65 + i)}</span>
+          ${option}
+          ${state === "right" ? " ✓" : ""}
+          ${state === "wrong" ? " ✕" : ""}
+        </button>
+      `;
+    }).join("");
 
     quizHost.innerHTML = `
       <div class="test-layout">
-        <section class="panel">
-          <div class="pills">${pillsHtml}</div>
-          <div class="q-meta">${cur.tag} • Q${idx + 1} of ${qs.length}</div>
-          <h2 style="margin-bottom:12px;">${cur.q}</h2>
-          <div class="opts">${optsHtml}</div>
-          ${chosen !== null ? `<div class="exp">Explanation: ${cur.exp}</div>` : ""}
-          <div class="bar">
-            <button class="btn btn-soft" id="prevQ" ${idx === 0 ? "disabled" : ""}>Previous</button>
-            <button class="btn" id="nextQ">${idx === qs.length - 1 ? "Submit Test" : "Next"}</button>
+
+        <section class="panel mock-main">
+
+          <div class="mock-top">
+            <span class="q-meta">${q.tag}</span>
+            <span class="q-meta">Question ${current + 1} / ${questions.length}</span>
           </div>
+
+          <div class="progress-track">
+            <div class="progress-fill"
+              style="width:${((current + 1) / questions.length) * 100}%">
+            </div>
+          </div>
+
+          <div class="pills">${palette}</div>
+
+          <h2 class="mock-question">${q.q}</h2>
+
+          <div class="opts">${options}</div>
+
+          ${selected !== null ? `
+            <div class="exp">
+              <strong>${selected === q.ans ? "Correct Answer!" : "Incorrect Answer"}</strong>
+              <p>${q.exp}</p>
+            </div>
+          ` : ""}
+
+          <div class="bar">
+            <button class="btn btn-soft" id="prevQ"
+              ${current === 0 ? "disabled" : ""}>
+              ← Previous
+            </button>
+
+            <button class="btn" id="nextQ">
+              ${current === questions.length - 1 ? "Submit Test" : "Next →"}
+            </button>
+          </div>
+
         </section>
-        <aside class="panel">
-          <strong>Timer</strong>
+
+        <aside class="panel mock-sidebar">
+
+          <h3>Test Overview</h3>
+
           <div class="timer" id="testTimer">${formatTime()}</div>
-          <div class="row"><span>Attempted</span><strong>${att} / ${qs.length}</strong></div>
-          <div class="row"><span>Domain</span><strong>rrbntpcadda.in</strong></div>
+
+          <div class="row">
+            <span>Attempted</span>
+            <strong>${attempted}/${questions.length}</strong>
+          </div>
+
+          <div class="row">
+            <span>Remaining</span>
+            <strong>${questions.length - attempted}</strong>
+          </div>
+
+          <div class="row">
+            <span>Correct</span>
+            <strong>${answers.filter((a, i) => a === questions[i].ans).length}</strong>
+          </div>
+
+          <p class="palette-title">Question Palette</p>
+          <div class="pills">${palette}</div>
+
+          <button class="btn btn-submit" id="finishTest">
+            Finish Test
+          </button>
+
         </aside>
       </div>
     `;
 
-    quizHost.querySelectorAll(".pill").forEach((b) => {
-      b.onclick = () => {
-        idx = Number(b.getAttribute("data-q"));
+    quizHost.querySelectorAll("[data-question]").forEach(button => {
+      button.addEventListener("click", () => {
+        current = Number(button.dataset.question);
         renderQuestion();
-      };
+      });
     });
 
-    quizHost.querySelectorAll(".opt").forEach((b) => {
-      b.onclick = () => {
-        picked[idx] = Number(b.getAttribute("data-opt"));
+    quizHost.querySelectorAll("[data-option]").forEach(button => {
+      button.addEventListener("click", () => {
+        answers[current] = Number(button.dataset.option);
         renderQuestion();
-      };
+      });
     });
 
     document.getElementById("prevQ").onclick = () => {
-      if (idx > 0) {
-        idx--;
+      if (current > 0) {
+        current--;
         renderQuestion();
       }
     };
 
     document.getElementById("nextQ").onclick = () => {
-      if (idx < qs.length - 1) {
-        idx++;
+      if (current < questions.length - 1) {
+        current++;
         renderQuestion();
       } else {
-        renderSummary();
+        submitTest();
       }
+    };
+
+    document.getElementById("finishTest").onclick = submitTest;
+  }
+
+  function submitTest() {
+    if (submitted) return;
+
+    submitted = true;
+    clearInterval(timer);
+
+    const correct = answers.filter((a, i) => a === questions[i].ans).length;
+    const attempted = answers.filter(a => a !== null).length;
+    const wrong = attempted - correct;
+    const skipped = questions.length - attempted;
+
+    quizHost.innerHTML = `
+      <div class="panel result-panel">
+
+        <div class="result-icon">🏆</div>
+        <h2>Test Completed!</h2>
+        <p>Your performance summary</p>
+
+        <div class="result-score">${correct} / ${questions.length}</div>
+
+        <div class="result-grid">
+          <div><strong>${correct}</strong><span>Correct</span></div>
+          <div><strong>${wrong}</strong><span>Wrong</span></div>
+          <div><strong>${skipped}</strong><span>Skipped</span></div>
+        </div>
+
+        <h3>Answer Review</h3>
+
+        ${questions.map((q, i) => `
+          <div class="review-item">
+            <strong>Q${i + 1}. ${q.q}</strong>
+            <p>Your Answer: ${answers[i] === null ? "Not Attempted" : q.opts[answers[i]]}</p>
+            <p>Correct Answer: ${q.opts[q.ans]}</p>
+            <p>${q.exp}</p>
+          </div>
+        `).join("")}
+
+        <button class="btn" id="restartTestBtn">↻ Restart Test</button>
+
+      </div>
+    `;
+
+    document.getElementById("restartTestBtn").onclick = () => {
+      current = 0;
+      answers = Array(questions.length).fill(null);
+      seconds = 300;
+      submitted = false;
+      renderQuestion();
+      startTimer();
     };
   }
 
-  startTimer();
   renderQuestion();
+  startTimer();
 }
 
+/* PAGE START */
 document.addEventListener("DOMContentLoaded", () => {
   loadPart("#headerSlot", "/header.html");
   loadPart("#footerSlot", "/footer.html");
+
+  initMobileMenu();
+  initTheme();
   initMockTest();
 });
