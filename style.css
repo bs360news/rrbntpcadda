@@ -516,3 +516,14 @@ h1, h2, h3, h4, h5, h6 {
     color: #C62828 !important;
     font-weight: 700;
 }
+/* Paragraph Text - Dark Black */
+p,
+.card p,
+.box p,
+.panel p,
+.hero p,
+.head-box p,
+.q-card p,
+.review-item p {
+    color: #111111 !important;
+}
