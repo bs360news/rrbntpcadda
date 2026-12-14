@@ -658,18 +658,7 @@ iframe {
   }
 }
 
-
-/* Heading Colors */
 h1, h2, h3, h4, h5, h6 {
-    color: #333333 !important;
+    color: #2878B5 !important;
     font-weight: 700;
-}
-
-/* Card Headings */
-.card h2,
-.card h3,
-.panel h2,
-.panel h3,
-.head-box h2 {
-    color: #222222 !important;
 }
