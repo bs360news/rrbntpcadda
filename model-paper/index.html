@@ -1,39 +1,623 @@
+
 <!DOCTYPE html>
 <html lang="te">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Model Paper — RRB NTPC ADDA</title>
-  <!-- Website Favicon -->
-<link rel="icon" type="image/png" href="https://rrbntpcadda.in/rrbntpcaddadp.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="shortcut icon" href="https://rrbntpcadda.in/rrbntpcaddadp.png">
+  <title>RRB NTPC CBT-1 & CBT-2 Model Papers - RRB NTPC ADDA</title>
 
-<link rel="apple-touch-icon" href="https://rrbntpcadda.in/rrbntpcaddadp.png">
-<meta property="og:image" content="https://rrbntpcadda.in/rrbntpcaddadp.png" />
-<meta name="twitter:image" content="https://rrbntpcadda.in/rrbntpcaddadp.png" />
-  <link rel="stylesheet" href="/style.css" />
+  <meta name="description" content="RRB NTPC CBT-1 మరియు CBT-2 పరీక్షల కోసం మోడల్ పేపర్లు, ముఖ్యమైన ప్రశ్నలు, సమాధానాలు మరియు ప్రాక్టీస్ టెస్టులు.">
+
+  <link rel="canonical" href="https://rrbntpcadda.in/model-papers/">
+
+  <link rel="icon" type="image/png" href="https://rrbntpcadda.in/rrbntpcaddadp.png">
+  <link rel="shortcut icon" href="https://rrbntpcadda.in/rrbntpcaddadp.png">
+  <link rel="apple-touch-icon" href="https://rrbntpcadda.in/rrbntpcaddadp.png">
+
+  <meta property="og:title" content="RRB NTPC CBT-1 & CBT-2 Model Papers">
+  <meta property="og:description" content="RRB NTPC మోడల్ పేపర్లు మరియు ప్రాక్టీస్ టెస్టులు.">
+  <meta property="og:image" content="https://rrbntpcadda.in/rrbntpcaddadp.png">
+  <meta name="twitter:image" content="https://rrbntpcadda.in/rrbntpcaddadp.png">
+
+  <link rel="stylesheet" href="/style.css">
+
+  <style>
+    .exam-tabs {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .exam-tab {
+      padding: 12px 22px;
+      border: 1px solid #d5dce5;
+      background: #fff;
+      color: #17202a;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .exam-tab.active {
+      background: #1769aa;
+      color: #fff;
+      border-color: #1769aa;
+    }
+
+    .paper-info {
+      background: #eef6ff;
+      padding: 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+      color: #17202a;
+    }
+
+    .q-card {
+      background: #fff;
+      border: 1px solid #e0e5ec;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 18px 0;
+    }
+
+    .q-meta {
+      color: #1769aa;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .q-card h2 {
+      color: #17202a;
+      font-size: 19px;
+      margin: 12px 0;
+    }
+
+    .opts {
+      display: grid;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .opt {
+      padding: 12px;
+      border: 1px solid #dce2e9;
+      border-radius: 7px;
+      cursor: pointer;
+      color: #17202a;
+      background: #fff;
+    }
+
+    .opt:hover {
+      background: #f0f6ff;
+    }
+
+    .opt.selected {
+      border-color: #1769aa;
+      background: #e7f2ff;
+    }
+
+    .opt.correct {
+      border-color: #16834a;
+      background: #e5f7ed;
+    }
+
+    .opt.wrong {
+      border-color: #d32f2f;
+      background: #ffebee;
+    }
+
+    .ans-box {
+      display: none;
+      padding: 13px;
+      margin-top: 12px;
+      border-radius: 7px;
+      background: #eef7ee;
+      color: #17202a;
+      line-height: 1.7;
+    }
+
+    .ans-box.show {
+      display: block;
+    }
+
+    .result-box {
+      display: none;
+      padding: 20px;
+      margin: 20px 0;
+      border: 1px solid #d5dce5;
+      border-radius: 10px;
+      background: #f3f8ff;
+      color: #17202a;
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .test-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .test-actions button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 7px;
+      background: #1769aa;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .test-actions button.reset {
+      background: #555;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .question-count {
+      font-weight: 700;
+      color: #1769aa;
+    }
+  </style>
 </head>
+
 <body>
-  <div id="headerSlot"></div>
-  <main class="wrap">
-    <section class="head-box">
-      <h1>RRB NTPC Model Paper Set 01</h1>
-      <p>Questions with answers and clear explanations.</p>
-    </section>
-    <article class="q-card">
-      <span class="q-meta">Q1 • General Awareness</span>
-      <h2>Indian Railways headquarters ekkada undi?</h2>
-      <div class="opts">
-        <div class="opt">A. Mumbai</div>
-        <div class="opt">B. New Delhi</div>
-        <div class="opt">C. Kolkata</div>
-        <div class="opt">D. Chennai</div>
+
+<div id="headerSlot"></div>
+
+<main class="wrap">
+
+  <section class="head-box">
+    <h1>RRB NTPC CBT-1 & CBT-2 Model Papers</h1>
+    <p>
+      RRB NTPC పరీక్షలకు సిద్ధమవుతున్న అభ్యర్థుల కోసం
+      CBT-1 మరియు CBT-2 మోడల్ ప్రశ్నాపత్రాలు,
+      ప్రాక్టీస్ టెస్టులు మరియు సమాధానాలు.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>పరీక్షను ఎంచుకోండి</h2>
+
+    <div class="exam-tabs">
+      <button class="exam-tab active" onclick="showPaper('cbt1',this)">
+        CBT-1 Model Paper
+      </button>
+
+      <button class="exam-tab" onclick="showPaper('cbt2',this)">
+        CBT-2 Model Paper
+      </button>
+    </div>
+
+    <div id="cbt1Info" class="paper-info">
+      <h3>CBT-1 పరీక్ష వివరాలు</h3>
+      <p>మొత్తం ప్రశ్నలు: 100</p>
+      <p>మొత్తం మార్కులు: 100</p>
+      <p>సమయం: 90 నిమిషాలు</p>
+      <p>General Awareness: 40 ప్రశ్నలు</p>
+      <p>Mathematics: 30 ప్రశ్నలు</p>
+      <p>General Intelligence & Reasoning: 30 ప్రశ్నలు</p>
+      <p>తప్పు సమాధానానికి 1/3 మార్కు కోత.</p>
+    </div>
+
+    <div id="cbt2Info" class="paper-info hidden">
+      <h3>CBT-2 పరీక్ష వివరాలు</h3>
+      <p>మొత్తం ప్రశ్నలు: 120</p>
+      <p>మొత్తం మార్కులు: 120</p>
+      <p>సమయం: 90 నిమిషాలు</p>
+      <p>General Awareness: 50 ప్రశ్నలు</p>
+      <p>Mathematics: 35 ప్రశ్నలు</p>
+      <p>General Intelligence & Reasoning: 35 ప్రశ్నలు</p>
+      <p>తప్పు సమాధానానికి 1/3 మార్కు కోత.</p>
+    </div>
+  </section>
+
+  <section class="card">
+
+    <div id="cbt1Paper">
+
+      <h2>CBT-1 Model Paper – Set 01</h2>
+      <p class="question-count" id="cbt1Progress"></p>
+
+      <div id="cbt1Questions"></div>
+
+      <div class="test-actions">
+        <button onclick="submitPaper('cbt1')">Submit Test</button>
+        <button class="reset" onclick="resetPaper('cbt1')">Reset Test</button>
       </div>
-      <div class="ans-box">Answer: B. New Delhi — Railway Board headquarters New Delhi lo undi.</div>
-    </article>
-  </main>
-  <div id="footerSlot"></div>
-  <script src="/script.js"></script>
+
+      <div id="cbt1Result" class="result-box"></div>
+
+    </div>
+
+    <div id="cbt2Paper" class="hidden">
+
+      <h2>CBT-2 Model Paper – Set 01</h2>
+      <p class="question-count" id="cbt2Progress"></p>
+
+      <div id="cbt2Questions"></div>
+
+      <div class="test-actions">
+        <button onclick="submitPaper('cbt2')">Submit Test</button>
+        <button class="reset" onclick="resetPaper('cbt2')">Reset Test</button>
+      </div>
+
+      <div id="cbt2Result" class="result-box"></div>
+
+    </div>
+
+  </section>
+
+  <section class="card">
+    <h2>మోడల్ పేపర్ గురించి</h2>
+    <p>
+      ఈ మోడల్ పేపర్లు RRB NTPC పరీక్షా ప్రిపరేషన్
+      కోసం రూపొందించిన ప్రాక్టీస్ ప్రశ్నలు.
+      అసలు పరీక్షలో ప్రశ్నలు మరియు వాటి క్రమం
+      భిన్నంగా ఉండవచ్చు.
+    </p>
+  </section>
+
+  <p>
+    <a class="btn" href="/syllabus/">
+      సిలబస్ ప్రధాన పేజీకి తిరిగి వెళ్లండి
+    </a>
+  </p>
+
+</main>
+
+<div id="footerSlot"></div>
+
+<script>
+
+const questions = {
+
+cbt1: [
+
+{
+subject:"General Awareness",
+q:"భారతదేశ రాజధాని ఏది?",
+options:["ముంబై","న్యూఢిల్లీ","కోల్‌కతా","చెన్నై"],
+answer:1,
+explain:"న్యూఢిల్లీ భారతదేశ రాజధాని."
+},
+
+{
+subject:"General Awareness",
+q:"భారత రాజ్యాంగం ఎప్పుడు అమలులోకి వచ్చింది?",
+options:["15 ఆగస్టు 1947","26 జనవరి 1950","26 నవంబర్ 1949","2 అక్టోబర్ 1950"],
+answer:1,
+explain:"భారత రాజ్యాంగం 26 జనవరి 1950న అమలులోకి వచ్చింది."
+},
+
+{
+subject:"General Awareness",
+q:"భారతదేశ జాతీయ జంతువు ఏది?",
+options:["సింహం","ఏనుగు","పులి","జింక"],
+answer:2,
+explain:"పులి భారతదేశ జాతీయ జంతువు."
+},
+
+{
+subject:"Mathematics",
+q:"25 × 4 విలువ ఎంత?",
+options:["50","75","100","125"],
+answer:2,
+explain:"25 × 4 = 100."
+},
+
+{
+subject:"Mathematics",
+q:"200లో 25 శాతం ఎంత?",
+options:["25","40","50","75"],
+answer:2,
+explain:"200 × 25 / 100 = 50."
+},
+
+{
+subject:"Reasoning",
+q:"2, 4, 6, 8, తర్వాత వచ్చే సంఖ్య ఏది?",
+options:["9","10","12","14"],
+answer:1,
+explain:"ప్రతి సంఖ్యకు 2 కలుస్తోంది. కాబట్టి 10."
+},
+
+{
+subject:"Reasoning",
+q:"A, B, C, D తర్వాత వచ్చే అక్షరం ఏది?",
+options:["E","F","G","H"],
+answer:0,
+explain:"ఆంగ్ల అక్షరమాలలో D తర్వాత E వస్తుంది."
+},
+
+{
+subject:"General Awareness",
+q:"భారతదేశ తొలి ప్రధానమంత్రి ఎవరు?",
+options:["మహాత్మా గాంధీ","జవహర్‌లాల్ నెహ్రూ","సర్దార్ పటేల్","రాజేంద్ర ప్రసాద్"],
+answer:1,
+explain:"జవహర్‌లాల్ నెహ్రూ భారతదేశ తొలి ప్రధానమంత్రి."
+},
+
+{
+subject:"Mathematics",
+q:"12 + 18 ÷ 3 విలువ ఎంత?",
+options:["10","18","20","30"],
+answer:2,
+explain:"ముందుగా భాగహారం: 18 ÷ 3 = 6. తర్వాత 12 + 6 = 18."
+},
+
+{
+subject:"Reasoning",
+q:"ఒక వారంలో ఎన్ని రోజులు ఉంటాయి?",
+options:["5","6","7","8"],
+answer:2,
+explain:"ఒక వారంలో 7 రోజులు ఉంటాయి."
+}
+
+],
+
+cbt2: [
+
+{
+subject:"General Awareness",
+q:"భారత రాజ్యాంగ ముసాయిదా కమిటీ అధ్యక్షుడు ఎవరు?",
+options:["జవహర్‌లాల్ నెహ్రూ","డా. బి.ఆర్. అంబేద్కర్","రాజేంద్ర ప్రసాద్","సర్దార్ పటేల్"],
+answer:1,
+explain:"డా. బి.ఆర్. అంబేద్కర్ ముసాయిదా కమిటీ అధ్యక్షుడు."
+},
+
+{
+subject:"General Awareness",
+q:"భారతదేశంలో అతిపెద్ద రాష్ట్రం (విస్తీర్ణం ప్రకారం) ఏది?",
+options:["మధ్యప్రదేశ్","మహారాష్ట్ర","రాజస్థాన్","ఉత్తరప్రదేశ్"],
+answer:2,
+explain:"రాజస్థాన్ విస్తీర్ణం ప్రకారం భారతదేశంలో అతిపెద్ద రాష్ట్రం."
+},
+
+{
+subject:"Mathematics",
+q:"ఒక వస్తువు ధర ₹500. దానిపై 10% తగ్గింపు ఇస్తే అమ్మకపు ధర ఎంత?",
+options:["₹400","₹450","₹475","₹490"],
+answer:1,
+explain:"500లో 10% = 50. అమ్మకపు ధర = ₹450."
+},
+
+{
+subject:"Mathematics",
+q:"15 మరియు 20ల క.సా.గు ఎంత?",
+options:["30","40","50","60"],
+answer:3,
+explain:"15 మరియు 20ల క.సా.గు 60."
+},
+
+{
+subject:"Reasoning",
+q:"3, 6, 12, 24, తర్వాత వచ్చే సంఖ్య ఏది?",
+options:["36","42","48","50"],
+answer:2,
+explain:"ప్రతి సంఖ్యను 2తో గుణిస్తున్నారు. కాబట్టి 48."
+},
+
+{
+subject:"Reasoning",
+q:"CAT అనే పదాన్ని అక్షర క్రమంలో వెనుక నుంచి రాస్తే ఏమవుతుంది?",
+options:["TAC","ACT","CTA","ATC"],
+answer:0,
+explain:"CAT పదాన్ని వెనుక నుంచి రాస్తే TAC అవుతుంది."
+},
+
+{
+subject:"General Awareness",
+q:"భారతదేశంలో రిజర్వ్ బ్యాంక్ ఆఫ్ ఇండియా ఎప్పుడు స్థాపించబడింది?",
+options:["1930","1935","1947","1950"],
+answer:1,
+explain:"రిజర్వ్ బ్యాంక్ ఆఫ్ ఇండియా 1935 ఏప్రిల్ 1న ప్రారంభమైంది."
+},
+
+{
+subject:"Mathematics",
+q:"ఒక రైలు గంటకు 60 కిలోమీటర్ల వేగంతో 2 గంటలు ప్రయాణిస్తే దూరం ఎంత?",
+options:["100 కి.మీ","110 కి.మీ","120 కి.మీ","140 కి.మీ"],
+answer:2,
+explain:"దూరం = వేగం × సమయం = 60 × 2 = 120 కి.మీ."
+},
+
+{
+subject:"Reasoning",
+q:"ఒకే వరుసలో రవి ఎడమ నుంచి 5వ స్థానంలో, కుడి నుంచి 6వ స్థానంలో ఉంటే మొత్తం ఎంతమంది ఉన్నారు?",
+options:["9","10","11","12"],
+answer:1,
+explain:"మొత్తం = 5 + 6 - 1 = 10."
+},
+
+{
+subject:"General Awareness",
+q:"భారతదేశ జాతీయ గీతాన్ని రచించినది ఎవరు?",
+options:["బంకిం చంద్ర ఛటర్జీ","రవీంద్రనాథ్ ఠాగూర్","సరోజినీ నాయుడు","సుభాష్ చంద్రబోస్"],
+answer:1,
+explain:"జనగణమనను రవీంద్రనాథ్ ఠాగూర్ రచించారు."
+}
+
+]
+
+};
+
+const answers = {
+  cbt1:{},
+  cbt2:{}
+};
+
+const submitted = {
+  cbt1:false,
+  cbt2:false
+};
+
+function renderPaper(type) {
+
+  const data = questions[type];
+  const container = document.getElementById(type+"Questions");
+
+  container.innerHTML = "";
+
+  data.forEach((item,index) => {
+
+    let optionsHTML = "";
+
+    item.options.forEach((option,i) => {
+      optionsHTML += `
+        <div class="opt" id="${type}-q${index}-o${i}"
+          onclick="selectOption('${type}',${index},${i})">
+          ${String.fromCharCode(65+i)}. ${option}
+        </div>
+      `;
+    });
+
+    container.innerHTML += `
+      <article class="q-card">
+        <span class="q-meta">Q${index+1} • ${item.subject}</span>
+        <h2>${item.q}</h2>
+        <div class="opts">${optionsHTML}</div>
+        <div class="ans-box" id="${type}-answer${index}">
+          <strong>సరైన సమాధానం:</strong>
+          ${String.fromCharCode(65+item.answer)}. ${item.options[item.answer]}
+          <br>
+          <strong>వివరణ:</strong> ${item.explain}
+        </div>
+      </article>
+    `;
+
+  });
+
+  updateProgress(type);
+}
+
+function selectOption(type,qIndex,optionIndex) {
+
+  if(submitted[type]) return;
+
+  answers[type][qIndex] = optionIndex;
+
+  const item = questions[type][qIndex];
+
+  item.options.forEach((_,i) => {
+    document.getElementById(`${type}-q${qIndex}-o${i}`)
+      .classList.toggle("selected",i===optionIndex);
+  });
+
+  updateProgress(type);
+}
+
+function updateProgress(type) {
+
+  const total = questions[type].length;
+  const answered = Object.keys(answers[type]).length;
+
+  document.getElementById(type+"Progress").textContent =
+    `సమాధానాలు ఎంచుకున్నవి: ${answered} / ${total}`;
+}
+
+function submitPaper(type) {
+
+  if(submitted[type]) return;
+
+  if(!confirm("మీ సమాధానాలను Submit చేయాలనుకుంటున్నారా?")) return;
+
+  submitted[type] = true;
+
+  const data = questions[type];
+
+  let correct = 0;
+  let wrong = 0;
+  let skipped = 0;
+
+  data.forEach((item,index) => {
+
+    const selected = answers[type][index];
+
+    item.options.forEach((_,i) => {
+
+      const option = document.getElementById(`${type}-q${index}-o${i}`);
+
+      if(i===item.answer) option.classList.add("correct");
+
+      if(selected===i && selected!==item.answer) {
+        option.classList.add("wrong");
+      }
+
+    });
+
+    if(selected===undefined) {
+      skipped++;
+    } else if(selected===item.answer) {
+      correct++;
+    } else {
+      wrong++;
+    }
+
+    document.getElementById(`${type}-answer${index}`)
+      .classList.add("show");
+
+  });
+
+  const marks = correct - (wrong/3);
+
+  const result = document.getElementById(type+"Result");
+
+  result.innerHTML = `
+    <h2>మీ పరీక్ష ఫలితాలు</h2>
+    <p>మొత్తం ప్రశ్నలు: ${data.length}</p>
+    <p>సరైన సమాధానాలు: ${correct}</p>
+    <p>తప్పు సమాధానాలు: ${wrong}</p>
+    <p>సమాధానం ఇవ్వనివి: ${skipped}</p>
+    <p>Negative Marks: ${(wrong/3).toFixed(2)}</p>
+    <h3>మొత్తం మార్కులు: ${marks.toFixed(2)} / ${data.length}</h3>
+    <p>సరైన సమాధానాలు మరియు వివరణలు పైన చూడండి.</p>
+  `;
+
+  result.classList.add("show");
+  result.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function resetPaper(type) {
+
+  if(!confirm("మళ్లీ పరీక్ష ప్రారంభించాలనుకుంటున్నారా?")) return;
+
+  answers[type] = {};
+  submitted[type] = false;
+
+  document.getElementById(type+"Result").classList.remove("show");
+
+  renderPaper(type);
+}
+
+function showPaper(type,button) {
+
+  document.getElementById("cbt1Paper").classList.toggle("hidden",type!=="cbt1");
+  document.getElementById("cbt2Paper").classList.toggle("hidden",type!=="cbt2");
+
+  document.getElementById("cbt1Info").classList.toggle("hidden",type!=="cbt1");
+  document.getElementById("cbt2Info").classList.toggle("hidden",type!=="cbt2");
+
+  document.querySelectorAll(".exam-tab").forEach(tab => {
+    tab.classList.remove("active");
+  });
+
+  button.classList.add("active");
+}
+
+renderPaper("cbt1");
+renderPaper("cbt2");
+
+</script>
+
+<script src="/script.js"></script>
+
 </body>
 </html>
