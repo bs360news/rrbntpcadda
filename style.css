@@ -757,16 +757,10 @@ li {
   }
 }
 
-
 .ratio-correct-answer {
   width: 100%;
-  box-sizing: border-box;
-  background: #ffffff;
-  border: 1px solid #333333;
-  border-radius: 6px;
-  padding: 12px;
-  margin: 12px auto;
-  text-align: center;
+  text-align: left;
+  margin: 12px 0;
 }
 
 .ratio-correct-answer p {
@@ -774,14 +768,4 @@ li {
   font-size: 16px;
   font-weight: 700;
   margin: 0;
-}
-
-@media (max-width: 600px) {
-  .ratio-correct-answer {
-    padding: 10px;
-  }
-
-  .ratio-correct-answer p {
-    font-size: 14px;
-  }
 }
