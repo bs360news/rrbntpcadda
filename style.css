@@ -569,3 +569,80 @@ body::before {
 li {
   color: #000000;
 }
+
+
+
+.ratio-quiz {
+  margin: 25px 0;
+}
+
+.ratio-quiz h3 {
+  color: #000;
+  margin-bottom: 15px;
+}
+
+.ratio-question {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.ratio-question p {
+  color: #000;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.ratio-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.ratio-options span {
+  background: #f4f7fb;
+  border: 1px solid #d8e0eb;
+  color: #000;
+  padding: 10px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.ratio-answers {
+  background: #f4f7fb;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+.ratio-answers h3 {
+  color: #000;
+}
+
+.ratio-answer-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.ratio-answer-grid span {
+  background: #fff;
+  border: 1px solid #ddd;
+  color: #000;
+  padding: 10px;
+  text-align: center;
+  border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+  .ratio-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ratio-answer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
