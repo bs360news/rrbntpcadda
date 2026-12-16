@@ -646,3 +646,31 @@ li {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+.ratio-answer-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ratio-answer-grid span {
+  display: block;
+  background: #fff;
+  border: 1px solid #ddd;
+  color: #000 !important;
+  padding: 12px 5px;
+  text-align: center;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .ratio-answer-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .ratio-answer-grid span {
+    padding: 10px 2px;
+    font-size: 13px;
+  }
+}
