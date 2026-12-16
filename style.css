@@ -686,30 +686,44 @@ li {
   color: #ffffff !important;
 }
 
+.ratio-answers {
+  background: #ffffff;
+  border: 1px solid #333333;
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 5px;
+}
+
+.ratio-answers h3 {
+  color: #000000 !important;
+}
+
 .ratio-answer-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid #333;
+  border-left: 1px solid #333;
+  gap: 0;
 }
 
 .ratio-answer-grid span {
-  background: #263445;
-  color: #ffffff !important;
-  border: 1px solid #45566b;
-  padding: 12px 4px;
+  background: #ffffff;
+  color: #000000 !important;
+  border-right: 1px solid #333;
+  border-bottom: 1px solid #333;
+  border-radius: 0;
+  padding: 13px 5px;
   text-align: center;
-  border-radius: 6px;
   font-weight: 600;
 }
 
 @media (max-width: 600px) {
   .ratio-answer-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 5px;
+    grid-template-columns: repeat(5, 1fr);
   }
 
   .ratio-answer-grid span {
-    font-size: 12px;
+    font-size: 13px;
     padding: 10px 2px;
   }
 }
