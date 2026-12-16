@@ -756,3 +756,32 @@ li {
     font-size: 15px;
   }
 }
+
+
+.ratio-correct-answer {
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #333333;
+  border-radius: 6px;
+  padding: 12px;
+  margin: 12px auto;
+  text-align: center;
+}
+
+.ratio-correct-answer p {
+  color: #000000 !important;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .ratio-correct-answer {
+    padding: 10px;
+  }
+
+  .ratio-correct-answer p {
+    font-size: 14px;
+  }
+}
