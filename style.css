@@ -527,3 +527,41 @@ p,
 .review-item p {
     color: #111111 !important;
 }
+
+
+
+
+/* Full White Background */
+html,
+body {
+  background: #ffffff !important;
+}
+
+/* Center Watermark */
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "RRB NTPC ADDA";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(30, 50, 80, 0.045);
+  font-size: clamp(35px, 7vw, 90px);
+  font-weight: 900;
+  letter-spacing: 5px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* White Content Background */
+.wrap,
+.head-box,
+.card,
+.q-card {
+  background-color: #ffffff;
+}
