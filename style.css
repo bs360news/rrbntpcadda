@@ -565,3 +565,7 @@ body::before {
 .q-card {
   background-color: #ffffff;
 }
+
+li {
+  color: #000000;
+}
