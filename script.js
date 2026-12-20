@@ -362,3 +362,32 @@ document.addEventListener("DOMContentLoaded", () => {
   initTheme();
   initMockTest();
 });
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".ratio-options").forEach(function (box) {
+    const walker = document.createTreeWalker(
+      box,
+      NodeFilter.SHOW_TEXT
+    );
+
+    let nodes = [];
+    while (walker.nextNode()) {
+      nodes.push(walker.currentNode);
+    }
+
+    nodes.forEach(function (node) {
+      const html = node.textContent.replace(
+        /\(([A-D])\)/g,
+        '<span class="option-label">$1</span>'
+      );
+
+      if (html !== node.textContent) {
+        const temp = document.createElement("span");
+        temp.innerHTML = html;
+        node.replaceWith(...temp.childNodes);
+      }
+    });
+  });
+});
