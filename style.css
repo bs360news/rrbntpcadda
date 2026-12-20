@@ -835,3 +835,25 @@ li {
   box-shadow: none !important;
   color: #000000 !important;
 }
+
+
+
+.ratio-options {
+  background: #ffffff !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.option-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 30px;
+  border: 2px solid blue;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #000000;
+  font-weight: bold;
+  margin-right: 6px;
+}
