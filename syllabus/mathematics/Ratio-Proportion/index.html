@@ -581,8 +581,78 @@
 
   
   </div>
+
+<style>
+.pdf-download-area {
+  width: 100%;
+  margin: 25px auto;
+  padding: 0 10px;
+}
+
+.pdf-download-area .pdf-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  width: 100%;
+  max-width: 1100px;
+  min-height: 60px;
+  margin: 0 auto;
+  padding: 10px 25px;
+
+  background: #14284b;
+  color: #ffffff;
+  border: 2px solid #ffcc00;
+  border-radius: 10px;
+
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+
+  box-sizing: border-box;
+  box-shadow: 0 4px 12px rgba(20,40,75,0.15);
+  transition: 0.3s ease;
+}
+
+.pdf-download-area .download-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffcc00;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.pdf-download-area .pdf-btn:hover {
+  background: #203f70;
+  border-color: #ffcc00;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .pdf-download-area .pdf-btn {
+    min-height: 55px;
+    padding: 10px 12px;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  .pdf-download-area .download-icon {
+    font-size: 32px;
+  }
+}
+</style>
+
 <div class="pdf-download-area">
-  <a class="pdf-btn" href="/pdfs/RRB-NTPC-Mathematics-Ratio-and-Proportion-Telugu.pdf" download>
+  <a class="pdf-btn"
+     href="/pdfs/RRB-NTPC-Mathematics-Ratio-and-Proportion-Telugu.pdf"
+     download>
     <span class="download-icon">⬇</span>
     గణిత శాస్త్రంలో అనుపాతం మరియు అనుపాతత్వం
     (Ratio &amp; Proportion) PDF డౌన్‌లోడ్ చేసుకోండి
