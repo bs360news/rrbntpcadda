@@ -769,3 +769,22 @@ li {
   font-weight: 700;
   margin: 0;
 }
+
+
+.pdf-btn {
+  display: inline-block;
+  background: #14284b;
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 10px;
+  transition: background 0.3s ease;
+}
+
+.pdf-btn:hover {
+  background: #d97706;
+  color: #ffffff;
+}
