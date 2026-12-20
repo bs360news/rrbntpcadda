@@ -1102,3 +1102,61 @@ a.btn::after {
     font-size: 26px;
   }
 }
+
+
+  .pdf-download-area {
+  width: 100% !important;
+  margin: 18px auto !important;
+  padding: 0 10px !important;
+  text-align: center;
+}
+
+.pdf-download-area .pdf-btn {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 15px !important;
+
+  width: 100% !important;
+  max-width: 950px !important;
+  min-height: 58px !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  padding: 10px 25px !important;
+
+  background: #14284b !important;
+  color: #ffffff !important;
+  border: 2px solid #ffcc00 !important;
+  border-radius: 10px !important;
+
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+
+.pdf-download-area .download-icon {
+  display: inline-block !important;
+  color: #ffcc00 !important;
+  font-size: 38px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  flex-shrink: 0 !important;
+}
+
+@media (max-width: 600px) {
+  .pdf-download-area .pdf-btn {
+    width: 100% !important;
+    min-height: 55px !important;
+    padding: 9px 10px !important;
+    font-size: 13px !important;
+    gap: 9px !important;
+  }
+
+  .pdf-download-area .download-icon {
+    font-size: 30px !important;
+  }
+}
