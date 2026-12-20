@@ -901,7 +901,7 @@ a.btn {
   color: #0000ff;
 }
 a.btn::after {
-  content: "»»»»»»";
+  content: "»»»";
   font-size: 15px;
   font-weight: bold;
   margin-left: 8px;
