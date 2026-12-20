@@ -929,3 +929,54 @@ a.btn::after {
   font-weight: bold;
   margin-left: 4px;
 }
+
+.pdf-download-area {
+  text-align: center;
+  margin: 25px auto;
+  padding: 0 10px;
+}
+
+.pdf-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  padding: 22px 18px;
+  background: #14284b;
+  color: #ffffff !important;
+  border: 2px solid #14284b;
+  border-radius: 12px;
+  text-decoration: none !important;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.7;
+  transition: 0.3s ease;
+}
+
+.download-icon {
+  color: #ffcc00;
+  font-size: 34px;
+  font-weight: bold;
+}
+
+.pdf-btn:hover {
+  background: #1e3a66;
+  border-color: #ffcc00;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+  .pdf-btn {
+    font-size: 14px;
+    padding: 18px 12px;
+  }
+
+  .download-icon {
+    font-size: 30px;
+  }
+}
