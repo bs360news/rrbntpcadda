@@ -1194,28 +1194,6 @@ main article img {
   }
 }
 
-/* Heading Numbering */
-main article {
-  counter-reset: section;
-}
-
-main article h2:not(:first-child) {
-  counter-increment: section;
-  counter-reset: subsection;
-}
-
-main article h2:not(:first-child)::before {
-  content: counter(section) ". ";
-}
-
-main article h3 {
-  counter-increment: subsection;
-}
-
-main article h3:not(:first-child)::before {
-  content: counter(section) "." counter(subsection) " ";
-}
-
 
   .main-heading h2 {
   margin: 0;
