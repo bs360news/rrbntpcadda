@@ -4,272 +4,201 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RRB NTPC Mock Test — గణితం & జనరల్ సైన్స్</title>
-  <meta name="description" content="RRB NTPC కోసం 40 ప్రశ్నల గణితం మరియు జనరల్ సైన్స్ మాక్ టెస్ట్.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://rrbntpcadda.in/tests/">
+  <meta name="description" content="RRB NTPC తెలుగు మోడల్ టెస్ట్ - గణితం మరియు జనరల్ సైన్స్">
   <meta property="og:image" content="https://rrbntpcadda.in/rrbntpcaddadp.png">
   <meta name="twitter:image" content="https://rrbntpcadda.in/rrbntpcaddadp.png">
-  <link rel="icon" type="image/png" href="https://rrbntpcadda.in/rrbntpcaddadp.png">
-  <link rel="apple-touch-icon" href="https://rrbntpcadda.in/rrbntpcaddadp.png">
+  <title>తెలుగు మోడల్ టెస్ట్ — RRB NTPC ADDA</title>
+  <link rel="icon" href="https://rrbntpcadda.in/rrbntpcaddadp.png">
   <link rel="stylesheet" href="/style.css">
-
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X5RW8LPLRY"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-X5RW8LPLRY');
-  </script>
-
   <style>
-    .quiz-wrap{max-width:1100px;margin:25px auto;padding:0 15px;color:#172033}
+    .quiz-page{max-width:950px;margin:25px auto;padding:20px;background:#fff;color:#111}
     .quiz-heading{text-align:center;margin-bottom:20px}
-    .quiz-heading h1{font-size:26px;color:#14284b;margin-bottom:8px}
-    .quiz-heading p{margin:5px 0;color:#444}
-    .quiz-info{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#14284b;color:#fff;padding:14px 18px;border-radius:10px;margin-bottom:18px}
-    .quiz-info strong{font-size:17px}
-    .quiz-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start}
-    .quiz-card,.quiz-side{background:#fff;border:1px solid #e1e5eb;border-radius:10px;padding:20px;box-shadow:0 2px 9px rgba(0,0,0,.04)}
-    .quiz-category{font-size:14px;font-weight:700;color:#d97706;margin-bottom:12px}
-    .quiz-question{font-size:19px;line-height:1.7;font-weight:700;margin:0 0 18px}
-    .quiz-option{display:flex;align-items:flex-start;gap:10px;border:1px solid #dfe3e8;border-radius:8px;padding:12px;margin:10px 0;cursor:pointer;line-height:1.6}
-    .quiz-option:hover{background:#f4f7fb}
-    .quiz-option.selected{border-color:#2458a6;background:#edf4ff}
-    .quiz-option input{margin-top:5px;accent-color:#2458a6}
-    .quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-    .quiz-btn{border:0;border-radius:7px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;background:#14284b;color:#fff}
-    .quiz-btn.secondary{background:#e9edf3;color:#172033}
-    .quiz-btn.submit{background:#16834a}
-    .quiz-btn:disabled{opacity:.45;cursor:not-allowed}
-    .quiz-nav-title{font-weight:700;margin:0 0 12px}
-    .quiz-number-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
-    .quiz-number{border:1px solid #d9dee6;background:#f5f6f8;border-radius:6px;padding:9px 2px;cursor:pointer;font-weight:700}
-    .quiz-number.active{background:#14284b;color:#fff;border-color:#14284b}
-    .quiz-number.answered{background:#d9f2e3;border-color:#8bcba5;color:#145c35}
-    .quiz-number.active.answered{background:#14284b;color:#fff}
-    .quiz-legend{font-size:12px;line-height:1.8;color:#555;margin-top:13px}
-    .quiz-result{display:none;margin:18px 0;padding:20px;border:1px solid #cbd8e8;border-radius:10px;background:#f5f8fc}
-    .quiz-result h2{margin-top:0;color:#14284b}
-    .quiz-score{font-size:30px;font-weight:800;color:#16834a}
-    .quiz-explanation{display:none;margin-top:15px;padding:13px;border-radius:8px;background:#f1f8f3;border-left:4px solid #16834a;line-height:1.7}
-    .quiz-review .quiz-explanation{display:block}
-    .quiz-review .quiz-option.correct{border-color:#16834a;background:#eaf7ef}
-    .quiz-review .quiz-option.wrong{border-color:#c43c3c;background:#fff0f0}
-    .quiz-review .quiz-option{cursor:default}
-    .quiz-review .quiz-option input{pointer-events:none}
-    .quiz-review .quiz-question-block{padding:16px 0;border-bottom:1px solid #e2e5e9}
-    .quiz-review .quiz-question-block:last-child{border-bottom:0}
-    .quiz-review .quiz-question{font-size:17px}
-    .quiz-review-title{margin-top:25px;color:#14284b}
-    @media(max-width:760px){
-      .quiz-layout{grid-template-columns:1fr}
-      .quiz-side{order:-1}
-      .quiz-heading h1{font-size:22px}
-      .quiz-card{padding:15px}
-      .quiz-question{font-size:17px}
-      .quiz-info{font-size:14px}
-    }
-    .quiz-option {
-  display: flex;
-  width: 100%;
-  box-sizing: border-box;
-  margin: 10px 0;
-  padding: 12px;
-  flex-direction: row;
-}
-
-.quiz-option span {
-  display: block;
-  width: 100%;
-}
+    .quiz-info{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px;background:#f3f6fa;border:1px solid #ddd;margin-bottom:22px}
+    .quiz-question{padding:15px 0;border-bottom:1px solid #ddd}
+    .quiz-question h3{font-size:17px;line-height:1.6;margin:0 0 10px;color:#14284b}
+    .quiz-options{display:flex;flex-direction:column;gap:2px}
+    .quiz-option{display:flex;align-items:flex-start;gap:8px;width:100%;padding:5px 0;margin:0;border:0;background:transparent;border-radius:0;cursor:pointer;color:#111;line-height:1.6}
+    .quiz-option:hover{background:transparent}
+    .quiz-option input{margin:5px 0 0;flex:0 0 auto}
+    .quiz-option span{display:block}
+    .quiz-option.selected{color:#1458a6;font-weight:700}
+    .quiz-actions{text-align:center;margin:25px 0}
+    .quiz-submit{background:#14284b;color:#fff;border:0;border-radius:5px;padding:12px 28px;font-size:16px;cursor:pointer}
+    .quiz-submit:hover{opacity:.9}
+    .quiz-result{display:none;margin:20px 0;padding:18px;background:#f3f6fa;border:1px solid #ccc}
+    .quiz-review{margin-top:20px}
+    .quiz-review-item{padding:12px 0;border-bottom:1px solid #ddd;line-height:1.7}
+    .correct-answer{color:#16803c;font-weight:700}
+    .wrong-answer{color:#c62828;font-weight:700}
+    .quiz-note{font-size:14px;color:#555}
+    @media(max-width:600px){.quiz-page{margin:10px auto;padding:12px}.quiz-question h3{font-size:16px}.quiz-info{font-size:14px}}
   </style>
 </head>
 <body>
   <div id="headerSlot"></div>
 
-  <main class="quiz-wrap">
-    <div id="rrbQuizApp"></div>
+  <main class="wrap">
+    <section class="quiz-page">
+      <div class="quiz-heading">
+        <h2>RRB NTPC మోడల్ టెస్ట్</h2>
+        <p>గణితం మరియు జనరల్ సైన్స్</p>
+      </div>
+
+      <div class="quiz-info">
+        <span>మొత్తం ప్రశ్నలు: <b>40</b></span>
+        <span>మొత్తం మార్కులు: <b>40</b></span>
+        <span>సమయం: <b id="timer">40:00</b></span>
+      </div>
+
+      <div id="quizQuestions"></div>
+
+      <div class="quiz-actions">
+        <button type="button" class="quiz-submit" id="submitBtn">Submit Test</button>
+      </div>
+
+      <div class="quiz-result" id="result">
+        <h3>మీ పరీక్ష ఫలితం</h3>
+        <p id="scoreText"></p>
+        <p id="resultText"></p>
+        <div class="quiz-review" id="review"></div>
+      </div>
+    </section>
   </main>
 
   <div id="footerSlot"></div>
   <script src="/script.js"></script>
 
   <script>
-  (() => {
     const questions = [
-      // గణితం 1–20
-      {c:"గణితం",q:"ఒక సంఖ్యలో 25% విలువ 80 అయితే, ఆ సంఖ్య ఎంత?",o:["200","240","320","400"],a:2,e:"సంఖ్య = 80 × 100 ÷ 25 = 320."},
-      {c:"గణితం",q:"18 మరియు 54 యొక్క తృతీయ అనుపాతం ఎంత?",o:["144","162","121","172"],a:1,e:"తృతీయ అనుపాతం = 54² ÷ 18 = 162."},
-      {c:"గణితం",q:"A : B = 3 : 5 మరియు B : C = 10 : 7 అయితే A : C ఎంత?",o:["3 : 7","6 : 7","7 : 6","5 : 7"],a:1,e:"A : B = 6 : 10గా మార్చితే A : C = 6 : 7."},
-      {c:"గణితం",q:"ఒక వస్తువు ధర ₹800. దానిపై 15% తగ్గింపు ఇస్తే అమ్మకపు ధర ఎంత?",o:["₹660","₹680","₹700","₹720"],a:1,e:"తగ్గింపు = ₹120. అమ్మకపు ధర = ₹800 − ₹120 = ₹680."},
-      {c:"గణితం",q:"ఒక వస్తువును ₹500కు కొని ₹600కు అమ్మితే లాభ శాతం ఎంత?",o:["10%","15%","20%","25%"],a:2,e:"లాభం = ₹100. లాభ శాతం = 100 ÷ 500 × 100 = 20%."},
-      {c:"గణితం",q:"5 సంఖ్యల సగటు 24. వాటి మొత్తం ఎంత?",o:["100","110","120","125"],a:2,e:"మొత్తం = సగటు × సంఖ్యల సంఖ్య = 24 × 5 = 120."},
-      {c:"గణితం",q:"12 మంది ఒక పనిని 10 రోజుల్లో పూర్తి చేస్తే, 6 మంది అదే పనిని ఎన్ని రోజుల్లో పూర్తి చేస్తారు?",o:["5","10","15","20"],a:3,e:"పని స్థిరంగా ఉంటుంది. 12 × 10 ÷ 6 = 20 రోజులు."},
-      {c:"గణితం",q:"గంటకు 60 కి.మీ. వేగంతో 2.5 గంటల్లో ప్రయాణించిన దూరం ఎంత?",o:["120 కి.మీ.","140 కి.మీ.","150 కి.మీ.","160 కి.మీ."],a:2,e:"దూరం = వేగం × సమయం = 60 × 2.5 = 150 కి.మీ."},
-      {c:"గణితం",q:"₹2,000పై సంవత్సరానికి 5% సాధారణ వడ్డీతో 2 సంవత్సరాలకు వడ్డీ ఎంత?",o:["₹100","₹150","₹200","₹250"],a:2,e:"SI = P × R × T ÷ 100 = 2000 × 5 × 2 ÷ 100 = ₹200."},
-      {c:"గణితం",q:"3/4 + 1/8 విలువ ఎంత?",o:["5/8","6/8","7/8","1"],a:2,e:"3/4 = 6/8. కాబట్టి 6/8 + 1/8 = 7/8."},
-      {c:"గణితం",q:"√144 విలువ ఎంత?",o:["10","11","12","14"],a:2,e:"12 × 12 = 144. కాబట్టి √144 = 12."},
-      {c:"గణితం",q:"ఒక దీర్ఘచతురస్రం పొడవు 12 సెం.మీ., వెడల్పు 8 సెం.మీ. అయితే వైశాల్యం ఎంత?",o:["80 చ.సెం.మీ.","88 చ.సెం.మీ.","96 చ.సెం.మీ.","100 చ.సెం.మీ."],a:2,e:"వైశాల్యం = పొడవు × వెడల్పు = 12 × 8 = 96 చ.సెం.మీ."},
-      {c:"గణితం",q:"ఒక చతురస్రం భుజం 9 సెం.మీ. అయితే దాని చుట్టుకొలత ఎంత?",o:["18 సెం.మీ.","27 సెం.మీ.","36 సెం.మీ.","81 సెం.మీ."],a:2,e:"చుట్టుకొలత = 4 × భుజం = 4 × 9 = 36 సెం.మీ."},
-      {c:"గణితం",q:"ఒక త్రిభుజంలోని మూడు కోణాల మొత్తం ఎంత?",o:["90°","180°","270°","360°"],a:1,e:"ఏ త్రిభుజంలోనైనా అంతర్గత కోణాల మొత్తం 180°."},
-      {c:"గణితం",q:"2, 4, 6, 8, 10 సంఖ్యల మధ్యమం (Median) ఎంత?",o:["4","5","6","8"],a:2,e:"క్రమంలో ఉన్న ఐదు సంఖ్యల్లో మధ్యలో ఉన్న సంఖ్య 6."},
-      {c:"గణితం",q:"15% of 200 ఎంత?",o:["20","25","30","35"],a:2,e:"200 × 15 ÷ 100 = 30."},
-      {c:"గణితం",q:"ఒక సంఖ్యకు 7 కలిపితే 19 వస్తుంది. ఆ సంఖ్య ఎంత?",o:["10","11","12","13"],a:2,e:"సంఖ్య = 19 − 7 = 12."},
-      {c:"గణితం",q:"12 మరియు 18 యొక్క క.సా.గు (LCM) ఎంత?",o:["24","30","36","48"],a:2,e:"12 = 2² × 3, 18 = 2 × 3². LCM = 2² × 3² = 36."},
-      {c:"గణితం",q:"ఒక రైలు 90 కి.మీ./గంట వేగంతో 2 గంటలు ప్రయాణిస్తే ఎంత దూరం వెళుతుంది?",o:["160 కి.మీ.","170 కి.మీ.","180 కి.మీ.","190 కి.మీ."],a:2,e:"దూరం = 90 × 2 = 180 కి.మీ."},
-      {c:"గణితం",q:"0.75 ను భిన్న రూపంలో రాస్తే ఏది?",o:["1/2","2/3","3/4","4/5"],a:2,e:"0.75 = 75/100 = 3/4."},
+      {q:"ఒక సంఖ్యలో 25% విలువ 80 అయితే, ఆ సంఖ్య ఎంత?",o:["200","240","320","400"],a:2,e:"80 × 100 ÷ 25 = 320."},
+      {q:"18 మరియు 54 యొక్క తృతీయ అనుపాతాన్ని కనుగొనండి.",o:["144","162","121","172"],a:1,e:"తృతీయ అనుపాతం = 54 × 54 ÷ 18 = 162."},
+      {q:"A:B = 5:8 మరియు B:C = 18:25 అయితే A:C ఎంత?",o:["20:9","9:20","5:25","18:8"],a:0,e:"A:B:C = 45:72:100. కాబట్టి A:C = 45:100 = 9:20. సరైన ఎంపిక B కావాలి."},
+      {q:"₹800 పై 15% తగ్గింపు ఇస్తే అమ్మకపు ధర ఎంత?",o:["₹680","₹700","₹720","₹750"],a:0,e:"తగ్గింపు = ₹120. అమ్మకపు ధర = ₹680."},
+      {q:"ఒక వస్తువును ₹500కు కొని ₹600కు అమ్మితే లాభ శాతం ఎంత?",o:["10%","15%","20%","25%"],a:2,e:"లాభం ₹100. లాభ శాతం = 100/500 × 100 = 20%."},
+      {q:"10, 20, 30, 40, 50 సంఖ్యల సగటు ఎంత?",o:["25","30","35","40"],a:1,e:"మొత్తం 150. సగటు = 150 ÷ 5 = 30."},
+      {q:"ఒక పని 5 రోజుల్లో పూర్తవుతుంది. అదే వేగంతో 2 రోజుల్లో ఎంత పని పూర్తవుతుంది?",o:["1/5","2/5","3/5","4/5"],a:1,e:"రోజుకు 1/5 పని. రెండు రోజుల్లో 2/5 పని."},
+      {q:"ఒక వాహనం గంటకు 60 కి.మీ. వేగంతో 3 గంటలు ప్రయాణిస్తే దూరం ఎంత?",o:["120 కి.మీ.","150 కి.మీ.","180 కి.మీ.","200 కి.మీ."],a:2,e:"దూరం = వేగం × సమయం = 60 × 3 = 180 కి.మీ."},
+      {q:"₹1,000 పై సంవత్సరానికి 5% వడ్డీతో 2 సంవత్సరాలకు సాధారణ వడ్డీ ఎంత?",o:["₹50","₹100","₹150","₹200"],a:1,e:"SI = 1000 × 5 × 2 ÷ 100 = ₹100."},
+      {q:"3/4 + 1/4 విలువ ఎంత?",o:["1/2","1","3/8","2"],a:1,e:"3/4 + 1/4 = 4/4 = 1."},
+      {q:"144 యొక్క వర్గమూలం ఎంత?",o:["10","11","12","14"],a:2,e:"12 × 12 = 144."},
+      {q:"పొడవు 12 సెం.మీ., వెడల్పు 5 సెం.మీ. ఉన్న దీర్ఘచతురస్ర వైశాల్యం ఎంత?",o:["17 చ.సెం.మీ.","34 చ.సెం.మీ.","60 చ.సెం.మీ.","70 చ.సెం.మీ."],a:2,e:"వైశాల్యం = పొడవు × వెడల్పు = 12 × 5 = 60."},
+      {q:"ఒక చతురస్రం భుజం 8 సెం.మీ. అయితే చుట్టుకొలత ఎంత?",o:["16 సెం.మీ.","24 సెం.మీ.","32 సెం.మీ.","64 సెం.మీ."],a:2,e:"చుట్టుకొలత = 4 × 8 = 32 సెం.మీ."},
+      {q:"ఒక త్రిభుజంలోని మూడు కోణాల మొత్తం ఎంత?",o:["90°","180°","270°","360°"],a:1,e:"త్రిభుజంలోని అంతర్గత కోణాల మొత్తం 180°."},
+      {q:"2, 4, 6, 8, 10 సంఖ్యల మధ్యగతం (Median) ఎంత?",o:["4","5","6","8"],a:2,e:"మధ్యలో ఉన్న సంఖ్య 6."},
+      {q:"250లో 20% ఎంత?",o:["25","40","50","60"],a:2,e:"250 × 20 ÷ 100 = 50."},
+      {q:"x + 7 = 15 అయితే x విలువ ఎంత?",o:["6","7","8","9"],a:2,e:"x = 15 - 7 = 8."},
+      {q:"4 మరియు 6 యొక్క క.సా.గు (LCM) ఎంత?",o:["8","10","12","24"],a:2,e:"4 మరియు 6 యొక్క కనిష్ఠ సామాన్య గుణిజం 12."},
+      {q:"గంటకు 72 కి.మీ. వేగంతో వెళ్లే రైలు 2 గంటల్లో ఎంత దూరం ప్రయాణిస్తుంది?",o:["124 కి.మీ.","134 కి.మీ.","144 కి.మీ.","154 కి.మీ."],a:2,e:"72 × 2 = 144 కి.మీ."},
+      {q:"0.5 ను భిన్న రూపంలో రాస్తే ఎంత?",o:["1/2","1/3","1/4","2/3"],a:0,e:"0.5 = 5/10 = 1/2."},
 
-      // జనరల్ సైన్స్ 21–40
-      {c:"జనరల్ సైన్స్",q:"మానవ శరీరంలో రక్తాన్ని పంప్ చేసే అవయవం ఏది?",o:["ఊపిరితిత్తులు","గుండె","కాలేయం","మూత్రపిండం"],a:1,e:"గుండె రక్తాన్ని శరీరంలోని వివిధ భాగాలకు పంప్ చేస్తుంది."},
-      {c:"జనరల్ సైన్స్",q:"నీటి రసాయనిక సూత్రం ఏది?",o:["CO₂","O₂","H₂O","NaCl"],a:2,e:"నీటి అణువులో రెండు హైడ్రోజన్ పరమాణువులు, ఒక ఆక్సిజన్ పరమాణువు ఉంటాయి."},
-      {c:"జనరల్ సైన్స్",q:"మొక్కలు కిరణజన్య సంయోగక్రియలో ఏ వాయువును గ్రహిస్తాయి?",o:["ఆక్సిజన్","నైట్రోజన్","కార్బన్ డై ఆక్సైడ్","హైడ్రోజన్"],a:2,e:"మొక్కలు కిరణజన్య సంయోగక్రియలో కార్బన్ డై ఆక్సైడ్‌ను గ్రహిస్తాయి."},
-      {c:"జనరల్ సైన్స్",q:"విద్యుత్ ప్రవాహం యొక్క SI ప్రమాణం ఏది?",o:["వోల్ట్","ఆంపియర్","ఓమ్","వాట్"],a:1,e:"విద్యుత్ ప్రవాహం యొక్క SI ప్రమాణం ఆంపియర్."},
-      {c:"జనరల్ సైన్స్",q:"మన శరీరంలో ఎముకల సంఖ్య (వయోజనుల్లో) ఎంత?",o:["206","208","210","212"],a:0,e:"సాధారణంగా వయోజన మానవ శరీరంలో 206 ఎముకలు ఉంటాయి."},
-      {c:"జనరల్ సైన్స్",q:"సూర్యునికి అత్యంత దగ్గరగా ఉన్న గ్రహం ఏది?",o:["శుక్రుడు","భూమి","బుధుడు","అంగారకుడు"],a:2,e:"బుధుడు సూర్యునికి అత్యంత దగ్గరగా ఉన్న గ్రహం."},
-      {c:"జనరల్ సైన్స్",q:"సాధారణ వాతావరణ పీడనంలో నీటి మరిగే ఉష్ణోగ్రత ఎంత?",o:["0°C","50°C","100°C","150°C"],a:2,e:"సాధారణ వాతావరణ పీడనంలో నీరు 100°C వద్ద మరుగుతుంది."},
-      {c:"జనరల్ సైన్స్",q:"విటమిన్ C లోపం వల్ల వచ్చే వ్యాధి ఏది?",o:["రికెట్స్","స్కర్వీ","బెరిబెరి","రాత్రి అంధత్వం"],a:1,e:"విటమిన్ C లోపం వల్ల స్కర్వీ వ్యాధి వస్తుంది."},
-      {c:"జనరల్ సైన్స్",q:"శబ్దం ఏ మాధ్యమంలో ప్రయాణించలేదు?",o:["ఘన పదార్థం","ద్రవం","వాయువు","శూన్యం"],a:3,e:"శబ్దం ప్రయాణించడానికి మాధ్యమం అవసరం. శూన్యంలో ప్రయాణించదు."},
-      {c:"జనరల్ సైన్స్",q:"ఆమ్లం నీలి లిట్మస్ కాగితాన్ని ఏ రంగులోకి మారుస్తుంది?",o:["ఎరుపు","ఆకుపచ్చ","పసుపు","నీలం"],a:0,e:"ఆమ్లం నీలి లిట్మస్‌ను ఎరుపు రంగులోకి మారుస్తుంది."},
-      {c:"జనరల్ సైన్స్",q:"మానవ శరీరంలో అతిపెద్ద అవయవం ఏది?",o:["గుండె","చర్మం","కాలేయం","మెదడు"],a:1,e:"చర్మం మానవ శరీరంలో అతిపెద్ద అవయవం."},
-      {c:"జనరల్ సైన్స్",q:"కాంతి వేగం అత్యధికంగా ఉండే మాధ్యమం ఏది?",o:["నీరు","గాజు","శూన్యం","గాలి"],a:2,e:"కాంతి వేగం శూన్యంలో అత్యధికంగా ఉంటుంది."},
-      {c:"జనరల్ సైన్స్",q:"రక్తంలో ఆక్సిజన్‌ను రవాణా చేసే పదార్థం ఏది?",o:["ప్లాస్మా","హీమోగ్లోబిన్","ఇన్సులిన్","పిత్తరసం"],a:1,e:"ఎర్ర రక్త కణాల్లోని హీమోగ్లోబిన్ ఆక్సిజన్‌ను రవాణా చేస్తుంది."},
-      {c:"జనరల్ సైన్స్",q:"సాధారణ ఉప్పు రసాయనిక నామం ఏది?",o:["సోడియం క్లోరైడ్","కాల్షియం కార్బోనేట్","సోడియం బైకార్బోనేట్","పొటాషియం క్లోరైడ్"],a:0,e:"సాధారణ ఉప్పు సోడియం క్లోరైడ్ (NaCl)."},
-      {c:"జనరల్ సైన్స్",q:"మొక్కల ఆకుపచ్చ రంగుకు కారణమైన వర్ణద్రవ్యం ఏది?",o:["హీమోగ్లోబిన్","మెలనిన్","క్లోరోఫిల్","కెరోటిన్"],a:2,e:"క్లోరోఫిల్ మొక్కలకు ఆకుపచ్చ రంగును ఇస్తుంది."},
-      {c:"జనరల్ సైన్స్",q:"బలానికి SI ప్రమాణం ఏది?",o:["జూల్","న్యూటన్","వాట్","పాస్కల్"],a:1,e:"బలానికి SI ప్రమాణం న్యూటన్."},
-      {c:"జనరల్ సైన్స్",q:"మన శరీరంలో ఇన్సులిన్‌ను ఉత్పత్తి చేసే అవయవం ఏది?",o:["కాలేయం","క్లోమం","గుండె","మూత్రపిండం"],a:1,e:"క్లోమ గ్రంథిలోని బీటా కణాలు ఇన్సులిన్‌ను ఉత్పత్తి చేస్తాయి."},
-      {c:"జనరల్ సైన్స్",q:"ఓజోన్ పొర ప్రధానంగా ఏ కిరణాల నుంచి భూమిని రక్షిస్తుంది?",o:["ఇన్‌ఫ్రారెడ్","అల్ట్రావయొలెట్","రేడియో తరంగాలు","ధ్వని తరంగాలు"],a:1,e:"ఓజోన్ పొర సూర్యుని హానికరమైన అల్ట్రావయొలెట్ కిరణాలను ఎక్కువగా గ్రహిస్తుంది."},
-      {c:"జనరల్ సైన్స్",q:"ఇనుము తుప్పు పట్టడానికి ప్రధానంగా అవసరమయ్యేవి ఏవి?",o:["ఆక్సిజన్ మరియు తేమ","నైట్రోజన్ మాత్రమే","కార్బన్ డై ఆక్సైడ్ మాత్రమే","హైడ్రోజన్ మాత్రమే"],a:0,e:"ఇనుము తుప్పు పట్టడానికి ఆక్సిజన్, నీరు లేదా తేమ అవసరం."},
-      {c:"జనరల్ సైన్స్",q:"జీవుల ప్రాథమిక నిర్మాణ మరియు క్రియాత్మక ప్రమాణం ఏది?",o:["కణజాలం","అవయవం","కణం","వ్యవస్థ"],a:2,e:"కణం జీవుల ప్రాథమిక నిర్మాణ మరియు క్రియాత్మక ప్రమాణం."}
+      {q:"మానవ శరీరంలో రక్తాన్ని పంప్ చేసే అవయవం ఏది?",o:["ఊపిరితిత్తులు","గుండె","కాలేయం","మూత్రపిండం"],a:1,e:"గుండె రక్తాన్ని శరీరమంతా పంప్ చేస్తుంది."},
+      {q:"నీటి రసాయన ఫార్ములా ఏది?",o:["CO₂","O₂","H₂O","NaCl"],a:2,e:"నీటిలో రెండు హైడ్రోజన్ పరమాణువులు, ఒక ఆక్సిజన్ పరమాణువు ఉంటాయి."},
+      {q:"కిరణజన్య సంయోగక్రియలో మొక్కలు ఏ వాయువును గ్రహిస్తాయి?",o:["ఆక్సిజన్","నైట్రోజన్","కార్బన్ డై ఆక్సైడ్","హైడ్రోజన్"],a:2,e:"మొక్కలు కిరణజన్య సంయోగక్రియలో కార్బన్ డై ఆక్సైడ్‌ను గ్రహిస్తాయి."},
+      {q:"విద్యుత్ ప్రవాహం యొక్క SI ప్రమాణం ఏది?",o:["వోల్ట్","ఆంపియర్","ఓమ్","వాట్"],a:1,e:"విద్యుత్ ప్రవాహం యొక్క SI ప్రమాణం ఆంపియర్."},
+      {q:"వయోజన మానవ శరీరంలో సాధారణంగా ఎన్ని ఎముకలు ఉంటాయి?",o:["206","208","210","212"],a:0,e:"వయోజన మానవ శరీరంలో సాధారణంగా 206 ఎముకలు ఉంటాయి."},
+      {q:"సౌర కుటుంబంలో సూర్యునికి అత్యంత దగ్గరగా ఉన్న గ్రహం ఏది?",o:["శుక్రుడు","భూమి","బుధుడు","అంగారకుడు"],a:2,e:"బుధుడు సూర్యునికి అత్యంత దగ్గరగా ఉన్న గ్రహం."},
+      {q:"సాధారణ వాతావరణ పీడనం వద్ద నీటి మరిగే ఉష్ణోగ్రత ఎంత?",o:["0°C","50°C","100°C","150°C"],a:2,e:"సాధారణ వాతావరణ పీడనం వద్ద నీరు 100°C వద్ద మరుగుతుంది."},
+      {q:"విటమిన్ C లోపం వల్ల వచ్చే వ్యాధి ఏది?",o:["రికెట్స్","స్కర్వీ","బెరిబెరి","రాత్రి అంధత్వం"],a:1,e:"విటమిన్ C లోపం వల్ల స్కర్వీ వ్యాధి వస్తుంది."},
+      {q:"ధ్వని ఏ మాధ్యమంలో ప్రయాణించలేదు?",o:["ఘనం","ద్రవం","వాయువు","శూన్యం"],a:3,e:"ధ్వని ప్రయాణించడానికి మాధ్యమం అవసరం. శూన్యంలో ధ్వని ప్రయాణించదు."},
+      {q:"ఆమ్లం నీలి లిట్మస్ కాగితాన్ని ఏ రంగులోకి మారుస్తుంది?",o:["ఎరుపు","ఆకుపచ్చ","పసుపు","నీలం"],a:0,e:"ఆమ్లం నీలి లిట్మస్‌ను ఎరుపు రంగులోకి మారుస్తుంది."},
+      {q:"మానవ శరీరంలో అతిపెద్ద అవయవం ఏది?",o:["గుండె","కాలేయం","చర్మం","మెదడు"],a:2,e:"చర్మం మానవ శరీరంలో అతిపెద్ద అవయవం."},
+      {q:"శూన్యంలో కాంతి వేగం సుమారుగా ఎంత?",o:["3 × 10⁶ మీ/సె.","3 × 10⁸ మీ/సె.","3 × 10⁵ మీ/సె.","3 × 10⁷ మీ/సె."],a:1,e:"శూన్యంలో కాంతి వేగం సుమారు 3 × 10⁸ మీటర్లు/సెకను."},
+      {q:"రక్తానికి ఎరుపు రంగును ఇచ్చే పదార్థం ఏది?",o:["ప్లాస్మా","హీమోగ్లోబిన్","ఇన్సులిన్","క్లోరోఫిల్"],a:1,e:"ఎర్ర రక్త కణాల్లోని హీమోగ్లోబిన్ రక్తానికి ఎరుపు రంగును ఇస్తుంది."},
+      {q:"సాధారణ ఉప్పు యొక్క రసాయన నామం ఏది?",o:["సోడియం క్లోరైడ్","కాల్షియం కార్బోనేట్","సోడియం బైకార్బోనేట్","పొటాషియం నైట్రేట్"],a:0,e:"సాధారణ ఉప్పు సోడియం క్లోరైడ్ (NaCl)."},
+      {q:"మొక్కలకు ఆకుపచ్చ రంగును ఇచ్చే వర్ణద్రవ్యం ఏది?",o:["హీమోగ్లోబిన్","మెలనిన్","క్లోరోఫిల్","కెరోటిన్"],a:2,e:"క్లోరోఫిల్ మొక్కలకు ఆకుపచ్చ రంగును ఇస్తుంది."},
+      {q:"బలం యొక్క SI ప్రమాణం ఏది?",o:["జౌల్","న్యూటన్","వాట్","పాస్కల్"],a:1,e:"బలం యొక్క SI ప్రమాణం న్యూటన్."},
+      {q:"ఇన్సులిన్ హార్మోన్‌ను ఉత్పత్తి చేసే అవయవం ఏది?",o:["కాలేయం","గుండె","క్లోమం","మూత్రపిండం"],a:2,e:"క్లోమ గ్రంథి ఇన్సులిన్ హార్మోన్‌ను ఉత్పత్తి చేస్తుంది."},
+      {q:"భూమిని హానికరమైన అతినీలలోహిత కిరణాల నుంచి రక్షించే పొర ఏది?",o:["ఓజోన్ పొర","నైట్రోజన్ పొర","ఆక్సిజన్ పొర","కార్బన్ పొర"],a:0,e:"ఓజోన్ పొర సూర్యుని హానికరమైన UV కిరణాలను ఎక్కువగా గ్రహిస్తుంది."},
+      {q:"ఇనుముకు తుప్పు పట్టడానికి ప్రధానంగా అవసరమయ్యేవి ఏవి?",o:["కేవలం నైట్రోజన్","ఆక్సిజన్ మరియు తేమ","కేవలం హైడ్రోజన్","కేవలం కార్బన్ డై ఆక్సైడ్"],a:1,e:"ఇనుము ఆక్సిజన్ మరియు తేమ సమక్షంలో తుప్పు పడుతుంది."},
+      {q:"జీవుల నిర్మాణ మరియు క్రియాత్మక ప్రాథమిక ప్రమాణం ఏది?",o:["కణం","కణజాలం","అవయవం","వ్యవస్థ"],a:0,e:"కణం జీవుల నిర్మాణ మరియు క్రియాత్మక ప్రాథమిక ప్రమాణం."}
     ];
 
-    const root = document.getElementById("rrbQuizApp");
-    let current = 0;
-    let answers = Array(questions.length).fill(null);
+    const letters = ["A","B","C","D"];
+    const questionBox = document.getElementById("quizQuestions");
+    const resultBox = document.getElementById("result");
     let submitted = false;
     let remaining = 40 * 60;
-    let timerId = null;
+    let timerInterval;
 
-    const letters = ["A","B","C","D"];
-    const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-    const timeText = n => String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+    function renderQuestions(){
+      questionBox.innerHTML = questions.map((item,index) => `
+        <div class="quiz-question" id="question-${index}">
+          <h3>${index+1}. ${item.q}</h3>
+          <div class="quiz-options">
+            ${item.o.map((option,i)=>`
+              <label class="quiz-option">
+                <input type="radio" name="question-${index}" value="${i}">
+                <span>(${letters[i]}) ${option}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
 
-    function render(){
-      if(submitted){ renderResult(); return; }
-      const q = questions[current];
-      root.innerHTML = `
-        <div class="quiz-heading">
-          <h1>RRB NTPC మాక్ టెస్ట్</h1>
-          <p>గణితం మరియు జనరల్ సైన్స్ — 40 ప్రశ్నలు</p>
-          <p>సమయం: 40 నిమిషాలు | ప్రతి ప్రశ్నకు 1 మార్కు</p>
-        </div>
-        <div class="quiz-info">
-          <strong>ప్రశ్న: ${current+1} / 40</strong>
-          <strong>సమయం: <span id="quizTimer">${timeText(remaining)}</span></strong>
-          <strong>సమాధానాలు: ${answers.filter(v=>v!==null).length} / 40</strong>
-        </div>
-        <div class="quiz-layout">
-          <section class="quiz-card">
-            <div class="quiz-category">${esc(q.c)} | ప్రశ్న ${current+1}</div>
-            <h2 class="quiz-question">${esc(q.q)}</h2>
-            <div>
-              ${q.o.map((option,i)=>`
-                <label class="quiz-option ${answers[current]===i?"selected":""}">
-                  <input type="radio" name="answer" value="${i}" ${answers[current]===i?"checked":""}>
-                  <span><b>${letters[i]}.</b> ${esc(option)}</span>
-                </label>`).join("")}
-            </div>
-            <div class="quiz-actions">
-              <button class="quiz-btn secondary" id="prevBtn" ${current===0?"disabled":""}>మునుపటి ప్రశ్న</button>
-              <button class="quiz-btn" id="nextBtn">${current===39?"చివరి ప్రశ్న":"తదుపరి ప్రశ్న"}</button>
-              <button class="quiz-btn submit" id="submitBtn">టెస్ట్ Submit చేయండి</button>
-            </div>
-          </section>
-          <aside class="quiz-side">
-            <p class="quiz-nav-title">ప్రశ్నల నావిగేషన్</p>
-            <div class="quiz-number-grid">
-              ${questions.map((_,i)=>`<button class="quiz-number ${i===current?"active":""} ${answers[i]!==null?"answered":""}" data-q="${i}">${i+1}</button>`).join("")}
-            </div>
-            <div class="quiz-legend">
-              <div>🟦 ప్రస్తుత ప్రశ్న</div>
-              <div>🟩 సమాధానం ఎంచుకున్న ప్రశ్న</div>
-              <div>⬜ సమాధానం ఎంచుకోని ప్రశ్న</div>
-            </div>
-          </aside>
-        </div>`;
-      root.querySelectorAll('input[name="answer"]').forEach(input=>{
-        input.addEventListener("change",e=>{
-          answers[current]=Number(e.target.value);
-          render();
-        });
+      questionBox.addEventListener("change", event => {
+        if(event.target.matches('input[type="radio"]')){
+          event.target.closest(".quiz-options").querySelectorAll(".quiz-option").forEach(label=>{
+            label.classList.toggle("selected",label.contains(event.target));
+          });
+        }
       });
-      root.querySelector("#prevBtn").addEventListener("click",()=>{if(current>0){current--;render();}});
-      root.querySelector("#nextBtn").addEventListener("click",()=>{if(current<39){current++;render();}});
-      root.querySelector("#submitBtn").addEventListener("click",()=>submitTest(false));
-      root.querySelectorAll("[data-q]").forEach(btn=>btn.addEventListener("click",()=>{
-        current=Number(btn.dataset.q);render();
-      }));
     }
 
-    function submitTest(auto){
-      if(submitted)return;
-      if(!auto && !confirm("మీ సమాధానాలను Submit చేయాలనుకుంటున్నారా?"))return;
-      submitted=true;
-      clearInterval(timerId);
-      renderResult();
-    }
+    function submitTest(autoSubmit=false){
+      if(submitted) return;
+      submitted = true;
+      clearInterval(timerInterval);
 
-    function renderResult(){
-      const correct=questions.filter((q,i)=>answers[i]===q.a).length;
-      const wrong=answers.filter((v,i)=>v!==null && v!==questions[i].a).length;
-      const skipped=questions.length-answers.filter(v=>v!==null).length;
-      root.innerHTML=`
-        <div class="quiz-heading">
-          <h1>మీ మాక్ టెస్ట్ ఫలితం</h1>
-          <p>RRB NTPC — గణితం మరియు జనరల్ సైన్స్</p>
-        </div>
-        <div class="quiz-result" style="display:block">
-          <h2>టెస్ట్ పూర్తయింది</h2>
-          <div class="quiz-score">${correct} / 40</div>
-          <p>సరైన సమాధానాలు: <b>${correct}</b></p>
-          <p>తప్పు సమాధానాలు: <b>${wrong}</b></p>
-          <p>సమాధానం ఇవ్వనివి: <b>${skipped}</b></p>
-          <p>శాతం: <b>${(correct/40*100).toFixed(2)}%</b></p>
-          <button class="quiz-btn" id="restartBtn">మళ్లీ టెస్ట్ రాయండి</button>
-        </div>
-        <h2 class="quiz-review-title">సమాధానాల వివరణ</h2>
-        <div class="quiz-card quiz-review">
-          ${questions.map((q,i)=>`
-            <div class="quiz-question-block">
-              <div class="quiz-category">${esc(q.c)} | ప్రశ్న ${i+1}</div>
-              <h3 class="quiz-question">${esc(q.q)}</h3>
-              ${q.o.map((op,j)=>`
-                <div class="quiz-option ${j===q.a?"correct":(answers[i]===j && j!==q.a?"wrong":"")}">
-                  <span><b>${letters[j]}.</b> ${esc(op)}
-                  ${j===q.a?" — సరైన సమాధానం":(answers[i]===j?" — మీ సమాధానం":"")}</span>
-                </div>`).join("")}
-              <div class="quiz-explanation"><b>వివరణ:</b> ${esc(q.e)}</div>
-            </div>`).join("")}
-        </div>`;
-      root.querySelector("#restartBtn").addEventListener("click",()=>{
-        current=0;answers=Array(questions.length).fill(null);submitted=false;remaining=40*60;startTimer();render();
+      let score = 0;
+      let attempted = 0;
+      let reviewHTML = "";
+
+      questions.forEach((item,index)=>{
+        const selected = document.querySelector(`input[name="question-${index}"]:checked`);
+        const selectedValue = selected ? Number(selected.value) : -1;
+        if(selected) attempted++;
+        if(selectedValue === item.a) score++;
+
+        reviewHTML += `
+          <div class="quiz-review-item">
+            <b>${index+1}. ${item.q}</b><br>
+            మీ సమాధానం:
+            <span class="${selectedValue===item.a?'correct-answer':'wrong-answer'}">
+              ${selectedValue===-1?'సమాధానం ఇవ్వలేదు':`(${letters[selectedValue]}) ${item.o[selectedValue]}`}
+            </span><br>
+            సరైన సమాధానం: <span class="correct-answer">(${letters[item.a]}) ${item.o[item.a]}</span><br>
+            <span class="quiz-note">వివరణ: ${item.e}</span>
+          </div>
+        `;
       });
-      window.scrollTo({top:0,behavior:"smooth"});
+
+      document.querySelectorAll('#quizQuestions input').forEach(input=>input.disabled=true);
+      document.getElementById("submitBtn").disabled=true;
+      document.getElementById("scoreText").innerHTML =
+        `మీ మార్కులు: <b>${score} / 40</b> | ప్రయత్నించినవి: <b>${attempted} / 40</b>`;
+      document.getElementById("resultText").textContent =
+        autoSubmit ? "సమయం ముగిసింది. మీ పరీక్ష ఆటోమేటిక్‌గా సమర్పించబడింది." : "పరీక్ష విజయవంతంగా సమర్పించబడింది.";
+      document.getElementById("review").innerHTML = "<h3>సమాధానాల వివరణ</h3>" + reviewHTML;
+      resultBox.style.display="block";
+      resultBox.scrollIntoView({behavior:"smooth"});
     }
 
-    function startTimer(){
-      clearInterval(timerId);
-      timerId=setInterval(()=>{
-        if(submitted){clearInterval(timerId);return;}
-        remaining--;
-        const timer=document.getElementById("quizTimer");
-        if(timer)timer.textContent=timeText(remaining);
-        if(remaining<=0){remaining=0;submitTest(true);}
-      },1000);
+    function updateTimer(){
+      const minutes = Math.floor(remaining/60);
+      const seconds = remaining%60;
+      document.getElementById("timer").textContent =
+        String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
+      if(remaining<=0){
+        submitTest(true);
+        return;
+      }
+      remaining--;
     }
-    render();
-    startTimer();
-  })();
+
+    renderQuestions();
+    updateTimer();
+    timerInterval=setInterval(updateTimer,1000);
+    document.getElementById("submitBtn").addEventListener("click",()=>submitTest(false));
   </script>
 </body>
 </html>
