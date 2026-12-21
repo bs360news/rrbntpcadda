@@ -1240,3 +1240,11 @@ h3 {
   border-bottom: 2px solid #222222;
   margin-bottom: 15px;
 }
+
+  h2::before,
+h2::after,
+h3::before,
+h3::after {
+  content: none !important;
+  display: none !important;
+}
