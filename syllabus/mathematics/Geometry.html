@@ -18,27 +18,17 @@
 <style>
 
 
-/* MAIN HEADING NUMBERING */
-main article {
-  counter-reset: main-number;
-}
+/* AUTOMATIC NUMBERING OFF */
 
-main article h2 {
-  counter-increment: main-number;
-  counter-reset: sub-number;
-}
-
-main article h2::before {
-  content: counter(main-number) ". ";
-}
-
-/* SUB HEADING: a, b, c, d */
+main article h2,
 main article h3 {
-  counter-increment: sub-number;
+  counter-increment: none !important;
 }
 
+main article h2::before,
 main article h3::before {
-  content: counter(sub-number, lower-alpha) ". ";
+  content: none !important;
+  display: none !important;
 }
 
 /* IMAGE SIZE */
