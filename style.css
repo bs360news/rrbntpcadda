@@ -1226,3 +1226,23 @@ h3::after {
   content: none !important;
   display: none !important;
 }
+
+  /* H2, H3 Automatic Numbering Remove */
+h2,
+h3 {
+  list-style: none !important;
+  counter-increment: none !important;
+}
+
+h2::before,
+h2::after,
+h3::before,
+h3::after {
+  content: none !important;
+  display: none !important;
+}
+
+h2::marker,
+h3::marker {
+  content: none !important;
+}
