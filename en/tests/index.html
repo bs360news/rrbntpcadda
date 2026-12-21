@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RRB NTPC English Model Test - Mathematics and General Science">
+  <meta property="og:image" content="https://rrbntpcadda.in/rrbntpcaddadp.png">
+  <meta name="twitter:image" content="https://rrbntpcadda.in/rrbntpcaddadp.png">
+  <title>English Model Test — RRB NTPC ADDA</title>
+  <link rel="icon" href="https://rrbntpcadda.in/rrbntpcaddadp.png">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .quiz-page{max-width:950px;margin:25px auto;padding:20px;background:#fff;color:#111}
+    .quiz-heading{text-align:center;margin-bottom:20px}
+    .quiz-info{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px;background:#f3f6fa;border:1px solid #ddd;margin-bottom:22px}
+    .quiz-question{padding:15px 0;border-bottom:1px solid #ddd}
+    .quiz-question h3{font-size:17px;line-height:1.6;margin:0 0 10px;color:#14284b}
+    .quiz-options{display:flex;flex-direction:column;gap:2px}
+    .quiz-option{display:flex;align-items:flex-start;gap:8px;width:100%;padding:5px 0;margin:0;border:0;background:transparent;border-radius:0;cursor:pointer;color:#111;line-height:1.6}
+    .quiz-option:hover{background:transparent}
+    .quiz-option input{margin:5px 0 0;flex:0 0 auto}
+    .quiz-option span{display:block}
+    .quiz-option.selected{color:#1458a6;font-weight:700}
+    .quiz-actions{text-align:center;margin:25px 0}
+    .quiz-submit{background:#14284b;color:#fff;border:0;border-radius:5px;padding:12px 28px;font-size:16px;cursor:pointer}
+    .quiz-submit:hover{opacity:.9}
+    .quiz-submit:disabled{opacity:.6;cursor:not-allowed}
+    .quiz-result{display:none;margin:20px 0;padding:18px;background:#f3f6fa;border:1px solid #ccc}
+    .quiz-review{margin-top:20px}
+    .quiz-review-item{padding:12px 0;border-bottom:1px solid #ddd;line-height:1.7}
+    .correct-answer{color:#16803c;font-weight:700}
+    .wrong-answer{color:#c62828;font-weight:700}
+    .quiz-note{font-size:14px;color:#555}
+    @media(max-width:600px){.quiz-page{margin:10px auto;padding:12px}.quiz-question h3{font-size:16px}.quiz-info{font-size:14px}}
+  </style>
+</head>
+<body>
+  <div id="headerSlot"></div>
+
+  <main class="wrap">
+    <section class="quiz-page">
+      <div class="quiz-heading">
+        <h2>RRB NTPC Model Test</h2>
+        <p>Mathematics and General Science</p>
+      </div>
+
+      <div class="quiz-info">
+        <span>Total Questions: <b>40</b></span>
+        <span>Total Marks: <b>40</b></span>
+        <span>Time: <b id="timer">40:00</b></span>
+      </div>
+
+      <div id="quizQuestions"></div>
+
+      <div class="quiz-actions">
+        <button type="button" class="quiz-submit" id="submitBtn">Submit Test</button>
+      </div>
+
+      <div class="quiz-result" id="result">
+        <h3>Your Test Result</h3>
+        <p id="scoreText"></p>
+        <p id="resultText"></p>
+        <div class="quiz-review" id="review"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footerSlot"></div>
+  <script src="/script.js"></script>
+
+  <script>
+    const questions = [
+      {q:"If 25% of a number is 80, what is the number?",o:["200","240","320","400"],a:2,e:"80 × 100 ÷ 25 = 320."},
+      {q:"Find the third proportional to 18 and 54.",o:["144","162","121","172"],a:1,e:"Third proportional = 54 × 54 ÷ 18 = 162."},
+      {q:"If A:B = 5:8 and B:C = 18:25, find A:C.",o:["9:20","20:9","5:25","18:8"],a:0,e:"A:B:C = 45:72:100. Therefore A:C = 45:100 = 9:20."},
+      {q:"What is the selling price after a 15% discount on ₹800?",o:["₹680","₹700","₹720","₹750"],a:0,e:"Discount = ₹120. Selling price = ₹680."},
+      {q:"An article is bought for ₹500 and sold for ₹600. Find the profit percentage.",o:["10%","15%","20%","25%"],a:2,e:"Profit = ₹100. Profit percentage = 100/500 × 100 = 20%."},
+      {q:"Find the average of 10, 20, 30, 40 and 50.",o:["25","30","35","40"],a:1,e:"Sum = 150. Average = 150 ÷ 5 = 30."},
+      {q:"A person can complete a work in 5 days. What fraction of the work is completed in 2 days at the same rate?",o:["1/5","2/5","3/5","4/5"],a:1,e:"One day's work = 1/5. Two days' work = 2/5."},
+      {q:"A vehicle travels at 60 km/h for 3 hours. Find the distance travelled.",o:["120 km","150 km","180 km","200 km"],a:2,e:"Distance = Speed × Time = 60 × 3 = 180 km."},
+      {q:"Find the simple interest on ₹1,000 at 5% per annum for 2 years.",o:["₹50","₹100","₹150","₹200"],a:1,e:"SI = 1000 × 5 × 2 ÷ 100 = ₹100."},
+      {q:"What is the value of 3/4 + 1/4?",o:["1/2","1","3/8","2"],a:1,e:"3/4 + 1/4 = 4/4 = 1."},
+      {q:"Find the square root of 144.",o:["10","11","12","14"],a:2,e:"12 × 12 = 144."},
+      {q:"Find the area of a rectangle with length 12 cm and width 5 cm.",o:["17 sq. cm","34 sq. cm","60 sq. cm","70 sq. cm"],a:2,e:"Area = Length × Width = 12 × 5 = 60 sq. cm."},
+      {q:"The side of a square is 8 cm. Find its perimeter.",o:["16 cm","24 cm","32 cm","64 cm"],a:2,e:"Perimeter = 4 × 8 = 32 cm."},
+      {q:"What is the sum of the three angles of a triangle?",o:["90°","180°","270°","360°"],a:1,e:"The sum of the interior angles of a triangle is 180°."},
+      {q:"Find the median of 2, 4, 6, 8 and 10.",o:["4","5","6","8"],a:2,e:"The middle value is 6."},
+      {q:"What is 20% of 250?",o:["25","40","50","60"],a:2,e:"250 × 20 ÷ 100 = 50."},
+      {q:"If x + 7 = 15, find the value of x.",o:["6","7","8","9"],a:2,e:"x = 15 - 7 = 8."},
+      {q:"Find the LCM of 4 and 6.",o:["8","10","12","24"],a:2,e:"The least common multiple of 4 and 6 is 12."},
+      {q:"A train travels at 72 km/h. How far will it travel in 2 hours?",o:["124 km","134 km","144 km","154 km"],a:2,e:"Distance = 72 × 2 = 144 km."},
+      {q:"Convert 0.5 into a fraction.",o:["1/2","1/3","1/4","2/3"],a:0,e:"0.5 = 5/10 = 1/2."},
+
+      {q:"Which organ pumps blood throughout the human body?",o:["Lungs","Heart","Liver","Kidney"],a:1,e:"The heart pumps blood throughout the body."},
+      {q:"What is the chemical formula of water?",o:["CO₂","O₂","H₂O","NaCl"],a:2,e:"A water molecule contains two hydrogen atoms and one oxygen atom."},
+      {q:"Which gas do plants absorb during photosynthesis?",o:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],a:2,e:"Plants absorb carbon dioxide during photosynthesis."},
+      {q:"What is the SI unit of electric current?",o:["Volt","Ampere","Ohm","Watt"],a:1,e:"The SI unit of electric current is ampere."},
+      {q:"How many bones are normally present in an adult human body?",o:["206","208","210","212"],a:0,e:"An adult human body normally has 206 bones."},
+      {q:"Which planet is closest to the Sun?",o:["Venus","Earth","Mercury","Mars"],a:2,e:"Mercury is the closest planet to the Sun."},
+      {q:"What is the boiling point of water at normal atmospheric pressure?",o:["0°C","50°C","100°C","150°C"],a:2,e:"Water boils at 100°C at normal atmospheric pressure."},
+      {q:"Deficiency of Vitamin C causes which disease?",o:["Rickets","Scurvy","Beriberi","Night blindness"],a:1,e:"Vitamin C deficiency causes scurvy."},
+      {q:"In which medium can sound not travel?",o:["Solid","Liquid","Gas","Vacuum"],a:3,e:"Sound requires a medium to travel and cannot travel through a vacuum."},
+      {q:"An acid turns blue litmus paper into which colour?",o:["Red","Green","Yellow","Blue"],a:0,e:"An acid turns blue litmus paper red."},
+      {q:"Which is the largest organ in the human body?",o:["Heart","Liver","Skin","Brain"],a:2,e:"The skin is the largest organ of the human body."},
+      {q:"What is the approximate speed of light in a vacuum?",o:["3 × 10⁶ m/s","3 × 10⁸ m/s","3 × 10⁵ m/s","3 × 10⁷ m/s"],a:1,e:"The speed of light in a vacuum is approximately 3 × 10⁸ metres per second."},
+      {q:"Which substance gives blood its red colour?",o:["Plasma","Haemoglobin","Insulin","Chlorophyll"],a:1,e:"Haemoglobin in red blood cells gives blood its red colour."},
+      {q:"What is the chemical name of common salt?",o:["Sodium chloride","Calcium carbonate","Sodium bicarbonate","Potassium nitrate"],a:0,e:"Common salt is sodium chloride (NaCl)."},
+      {q:"Which pigment gives plants their green colour?",o:["Haemoglobin","Melanin","Chlorophyll","Carotene"],a:2,e:"Chlorophyll gives plants their green colour."},
+      {q:"What is the SI unit of force?",o:["Joule","Newton","Watt","Pascal"],a:1,e:"The SI unit of force is Newton."},
+      {q:"Which organ produces insulin?",o:["Liver","Heart","Pancreas","Kidney"],a:2,e:"The pancreas produces the hormone insulin."},
+      {q:"Which layer protects Earth from harmful ultraviolet rays?",o:["Ozone layer","Nitrogen layer","Oxygen layer","Carbon layer"],a:0,e:"The ozone layer absorbs much of the Sun's harmful UV radiation."},
+      {q:"Which substances are mainly required for iron to rust?",o:["Nitrogen only","Oxygen and moisture","Hydrogen only","Carbon dioxide only"],a:1,e:"Iron rusts in the presence of oxygen and moisture."},
+      {q:"What is the basic structural and functional unit of living organisms?",o:["Cell","Tissue","Organ","System"],a:0,e:"The cell is the basic structural and functional unit of living organisms."}
+    ];
+
+    const letters = ["A","B","C","D"];
+    const questionBox = document.getElementById("quizQuestions");
+    const resultBox = document.getElementById("result");
+    let submitted = false;
+    let remaining = 40 * 60;
+    let timerInterval;
+
+    function renderQuestions(){
+      questionBox.innerHTML = questions.map((item,index) => `
+        <div class="quiz-question" id="question-${index}">
+          <h3>${index+1}. ${item.q}</h3>
+          <div class="quiz-options">
+            ${item.o.map((option,i)=>`
+              <label class="quiz-option">
+                <input type="radio" name="question-${index}" value="${i}">
+                <span>(${letters[i]}) ${option}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      questionBox.addEventListener("change", event => {
+        if(event.target.matches('input[type="radio"]')){
+          event.target.closest(".quiz-options").querySelectorAll(".quiz-option").forEach(label=>{
+            label.classList.toggle("selected",label.contains(event.target));
+          });
+        }
+      });
+    }
+
+    function submitTest(autoSubmit=false){
+      if(submitted) return;
+      submitted = true;
+      clearInterval(timerInterval);
+
+      let score = 0;
+      let attempted = 0;
+      let reviewHTML = "";
+
+      questions.forEach((item,index)=>{
+        const selected = document.querySelector(`input[name="question-${index}"]:checked`);
+        const selectedValue = selected ? Number(selected.value) : -1;
+        if(selected) attempted++;
+        if(selectedValue === item.a) score++;
+
+        reviewHTML += `
+          <div class="quiz-review-item">
+            <b>${index+1}. ${item.q}</b><br>
+            Your answer:
+            <span class="${selectedValue===item.a?'correct-answer':'wrong-answer'}">
+              ${selectedValue===-1?'Not answered':`(${letters[selectedValue]}) ${item.o[selectedValue]}`}
+            </span><br>
+            Correct answer: <span class="correct-answer">(${letters[item.a]}) ${item.o[item.a]}</span><br>
+            <span class="quiz-note">Explanation: ${item.e}</span>
+          </div>
+        `;
+      });
+
+      document.querySelectorAll('#quizQuestions input').forEach(input=>input.disabled=true);
+      document.getElementById("submitBtn").disabled=true;
+      document.getElementById("scoreText").innerHTML =
+        `Your Score: <b>${score} / 40</b> | Attempted: <b>${attempted} / 40</b>`;
+      document.getElementById("resultText").textContent =
+        autoSubmit ? "Time is up. Your test has been submitted automatically." : "Your test has been submitted successfully.";
+      document.getElementById("review").innerHTML = "<h3>Answer Explanations</h3>" + reviewHTML;
+      resultBox.style.display="block";
+      resultBox.scrollIntoView({behavior:"smooth"});
+    }
+
+    function updateTimer(){
+      const minutes = Math.floor(remaining/60);
+      const seconds = remaining%60;
+      document.getElementById("timer").textContent =
+        String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
+      if(remaining<=0){
+        submitTest(true);
+        return;
+      }
+      remaining--;
+    }
+
+    renderQuestions();
+    updateTimer();
+    timerInterval=setInterval(updateTimer,1000);
+    document.getElementById("submitBtn").addEventListener("click",()=>submitTest(false));
+  </script>
+</body>
+</html>
