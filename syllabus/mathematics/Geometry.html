@@ -17,36 +17,55 @@
 </head>
 <style>
 
-/* Automatic Heading Numbering */
 
+/* MAIN HEADING NUMBERING */
 main article {
-  counter-reset: main-heading;
+  counter-reset: main-number;
 }
 
 main article h2 {
-  counter-increment: main-heading;
-  counter-reset: sub-heading;
+  counter-increment: main-number;
+  counter-reset: sub-number;
 }
 
 main article h2::before {
-  content: counter(main-heading) ". ";
+  content: counter(main-number) ". ";
 }
 
+/* SUB HEADING: a, b, c, d */
 main article h3 {
-  counter-increment: sub-heading;
-  counter-reset: inner-heading;
+  counter-increment: sub-number;
 }
 
 main article h3::before {
-  content: counter(sub-heading, lower-alpha) ". ";
+  content: counter(sub-number, lower-alpha) ". ";
 }
 
-main article h4 {
-  counter-increment: inner-heading;
+/* IMAGE SIZE */
+main article img {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  max-height: 220px;
+  height: auto;
+  object-fit: contain;
+  margin: 12px auto 22px;
 }
 
-main article h4::before {
-  content: counter(inner-heading, lower-roman) ". ";
+/* LAPTOP */
+@media (min-width: 768px) {
+  main article img {
+    max-width: 320px;
+    max-height: 200px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  main article img {
+    max-width: 100%;
+    max-height: 220px;
+  }
 }
 
 </style>
