@@ -1,4 +1,35 @@
+<style>
+.language-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
 
+.language-switcher a {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.language-switcher a:hover {
+  color: var(--amber);
+}
+
+.language-switcher span {
+  color: #999;
+}
+
+@media (max-width: 768px) {
+  .language-switcher {
+    width: 100%;
+    justify-content: center;
+    padding: 8px 0;
+  }
+}
+</style>
 <header class="site-header">
   <div class="nav-inner">
 
