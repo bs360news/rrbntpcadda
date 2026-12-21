@@ -1216,3 +1216,18 @@ main article h3:not(:first-child)::before {
   content: counter(section) "." counter(subsection) " ";
 }
 
+
+  .main-heading h2 {
+  margin: 0;
+  color: #174a7e;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .main-heading h2 {
+    font-size: 23px;
+  }
+}
